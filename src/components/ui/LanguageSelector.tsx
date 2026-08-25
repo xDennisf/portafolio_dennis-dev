@@ -24,10 +24,10 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
           value={language}
           onChange={handleChange}
           aria-label="Seleccionar idioma"
-          className="px-1 py-0 text-[11px] font-mono font-bold bg-[#c0c0c0] text-black border border-t-[#808080] border-l-[#808080] border-b-white border-r-white cursor-pointer select-none focus:outline-none"
+          className="px-2 py-1 text-xs font-mono font-bold bg-[#c0c0c0] dark:bg-[#334155] text-black dark:text-white border border-t-[#808080] border-l-[#808080] border-b-white border-r-white cursor-pointer select-none focus:outline-none"
         >
-          <option value="es">🇪🇸 ES</option>
-          <option value="en">🇺🇸 EN</option>
+          <option value="es" className="bg-[#c0c0c0] dark:bg-[#1e293b] text-black dark:text-white">🇪🇸 ES</option>
+          <option value="en" className="bg-[#c0c0c0] dark:bg-[#1e293b] text-black dark:text-white">🇺🇸 EN</option>
         </select>
       </div>
     );

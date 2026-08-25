@@ -138,6 +138,120 @@ class RetroSoundEngine {
     });
   }
 
+  public playWin98Startup() {
+    this.playStartup();
+  }
+
+  public playWin11Startup() {
+    if (this.isMuted) return;
+    const ctx = this.getAudioContext();
+    if (!ctx) return;
+
+    // Modern Fluent 4-tone chime: Eb5, Bb5, Eb6, G6
+    const notes = [
+      { freq: 622.25, time: 0, dur: 0.8, vol: 0.12 },
+      { freq: 932.33, time: 0.12, dur: 0.9, vol: 0.14 },
+      { freq: 1244.50, time: 0.24, dur: 1.2, vol: 0.15 },
+      { freq: 1567.98, time: 0.36, dur: 1.6, vol: 0.16 },
+    ];
+
+    notes.forEach(({ freq, time, dur, vol }) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const startTime = ctx.currentTime + time;
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      gain.gain.setValueAtTime(0.001, startTime);
+      gain.gain.linearRampToValueAtTime(vol, startTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(startTime);
+      osc.stop(startTime + dur);
+    });
+  }
+
+  public playMacOSStartup() {
+    if (this.isMuted) return;
+    const ctx = this.getAudioContext();
+    if (!ctx) return;
+
+    // Classic Apple Major F# chord: F#2, C#3, F#3, A#3, C#4, F#4
+    const chord = [92.50, 138.59, 185.00, 233.08, 277.18, 369.99];
+
+    chord.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const startTime = ctx.currentTime;
+      const duration = 2.2;
+
+      osc.type = idx < 2 ? 'sawtooth' : 'triangle';
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      const maxGain = idx === 0 ? 0.15 : 0.08;
+      gain.gain.setValueAtTime(0.001, startTime);
+      gain.gain.linearRampToValueAtTime(maxGain, startTime + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(startTime);
+      osc.stop(startTime + duration);
+    });
+  }
+
+  public playUbuntuStartup() {
+    if (this.isMuted) return;
+    const ctx = this.getAudioContext();
+    if (!ctx) return;
+
+    // Ubuntu tribal drum beat followed by bright marimba tone
+    const drums = [
+      { freq: 110, time: 0, dur: 0.25, vol: 0.2 },
+      { freq: 146.83, time: 0.15, dur: 0.25, vol: 0.18 },
+      { freq: 293.66, time: 0.35, dur: 0.6, vol: 0.14 },
+      { freq: 369.99, time: 0.45, dur: 0.7, vol: 0.14 },
+      { freq: 440.00, time: 0.55, dur: 0.9, vol: 0.15 },
+      { freq: 587.33, time: 0.65, dur: 1.2, vol: 0.16 },
+    ];
+
+    drums.forEach(({ freq, time, dur, vol }) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const startTime = ctx.currentTime + time;
+
+      osc.type = time < 0.3 ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      gain.gain.setValueAtTime(0.01, startTime);
+      gain.gain.linearRampToValueAtTime(vol, startTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(startTime);
+      osc.stop(startTime + dur);
+    });
+  }
+
+  public playStartupForOS(os: string) {
+    if (os === 'win11') {
+      this.playWin11Startup();
+    } else if (os === 'macos') {
+      this.playMacOSStartup();
+    } else if (os === 'ubuntu') {
+      this.playUbuntuStartup();
+    } else {
+      this.playStartup();
+    }
+  }
+
   public playDing() {
     if (this.isMuted) return;
     const ctx = this.getAudioContext();

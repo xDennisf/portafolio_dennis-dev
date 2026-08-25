@@ -33,7 +33,7 @@ export interface DesktopIconData {
   title: string;
   iconName: string;
   windowId?: WindowId;
-  action?: 'open_landing' | 'open_window';
+  action?: 'open_landing' | 'open_window' | 'open_os_switcher';
 }
 
 export interface AppDefinition {

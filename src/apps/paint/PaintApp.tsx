@@ -1,6 +1,8 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { soundEngine } from '../../hooks/useSoundEffects';
 import { useLanguage } from '../../context/LanguageContext';
+import { useOSTheme } from '../../context/OSThemeContext';
+import { MacOSPaintView } from './MacOSPaintView';
 import {
   Pencil,
   Paintbrush,
@@ -32,6 +34,13 @@ interface Tool {
 
 export const PaintApp: React.FC = () => {
   const { language } = useLanguage();
+  const { activeOS } = useOSTheme();
+
+  // Render native macOS Paint / Canvas view when activeOS is macOS
+  if (activeOS === 'macos') {
+    return <MacOSPaintView />;
+  }
+
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [selectedTool, setSelectedTool] = useState<string>('pencil');
   const [currentColor, setCurrentColor] = useState<string>('#000080');
@@ -218,6 +227,9 @@ export const PaintApp: React.FC = () => {
     };
   }, [isEs]);
 
+  const snapshotRef = useRef<ImageData | null>(null);
+  const startPosRef = useRef<{ x: number; y: number } | null>(null);
+
   // Drawing Handlers
   const startDrawing = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
     if ('touches' in e && e.cancelable) {
@@ -237,8 +249,10 @@ export const PaintApp: React.FC = () => {
     const x = (clientX - rect.left) * scaleX;
     const y = (clientY - rect.top) * scaleY;
 
+    startPosRef.current = { x, y };
+    snapshotRef.current = ctx.getImageData(0, 0, canvas.width, canvas.height);
+
     if (selectedTool === 'bucket') {
-      // Fill canvas
       soundEngine.playClick();
       ctx.fillStyle = currentColor;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -246,7 +260,6 @@ export const PaintApp: React.FC = () => {
     }
 
     if (selectedTool === 'picker') {
-      // Pick color under cursor
       const pixel = ctx.getImageData(x, y, 1, 1).data;
       const hex = `#${((1 << 24) + (pixel[0] << 16) + (pixel[1] << 8) + pixel[2]).toString(16).slice(1)}`;
       setCurrentColor(hex);
@@ -265,7 +278,11 @@ export const PaintApp: React.FC = () => {
       return;
     }
 
-    draw(e);
+    if (selectedTool !== 'rect' && selectedTool !== 'circle' && selectedTool !== 'line') {
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      draw(e);
+    }
   };
 
   const stopDrawing = (e?: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
@@ -273,6 +290,8 @@ export const PaintApp: React.FC = () => {
       e.preventDefault();
     }
     setIsDrawing(false);
+    startPosRef.current = null;
+    snapshotRef.current = null;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -300,7 +319,6 @@ export const PaintApp: React.FC = () => {
     const y = (clientY - rect.top) * scaleY;
 
     if (selectedTool === 'airbrush') {
-      // Airbrush / Spray effect
       ctx.fillStyle = currentColor;
       const density = 25;
       const radius = brushSize * 3;
@@ -311,6 +329,39 @@ export const PaintApp: React.FC = () => {
           ctx.fillRect(x + offsetX, y + offsetY, 1.5, 1.5);
         }
       }
+      return;
+    }
+
+    if (selectedTool === 'rect' && startPosRef.current && snapshotRef.current) {
+      ctx.putImageData(snapshotRef.current, 0, 0);
+      ctx.strokeStyle = currentColor;
+      ctx.lineWidth = brushSize;
+      ctx.strokeRect(startPosRef.current.x, startPosRef.current.y, x - startPosRef.current.x, y - startPosRef.current.y);
+      return;
+    }
+
+    if (selectedTool === 'circle' && startPosRef.current && snapshotRef.current) {
+      ctx.putImageData(snapshotRef.current, 0, 0);
+      ctx.strokeStyle = currentColor;
+      ctx.lineWidth = brushSize;
+      const radiusX = Math.abs(x - startPosRef.current.x) / 2;
+      const radiusY = Math.abs(y - startPosRef.current.y) / 2;
+      const centerX = (startPosRef.current.x + x) / 2;
+      const centerY = (startPosRef.current.y + y) / 2;
+      ctx.beginPath();
+      ctx.ellipse(centerX, centerY, Math.max(1, radiusX), Math.max(1, radiusY), 0, 0, Math.PI * 2);
+      ctx.stroke();
+      return;
+    }
+
+    if (selectedTool === 'line' && startPosRef.current && snapshotRef.current) {
+      ctx.putImageData(snapshotRef.current, 0, 0);
+      ctx.strokeStyle = currentColor;
+      ctx.lineWidth = brushSize;
+      ctx.beginPath();
+      ctx.moveTo(startPosRef.current.x, startPosRef.current.y);
+      ctx.lineTo(x, y);
+      ctx.stroke();
       return;
     }
 

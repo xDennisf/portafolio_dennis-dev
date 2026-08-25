@@ -1,14 +1,10 @@
 @import "tailwindcss";
 @import "./styles/retro98.css";
+@import "./styles/os-win11.css";
+@import "./styles/os-macos.css";
+@import "./styles/os-ubuntu.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
-
-/* Retro System Fonts and Selection */
-:root {
-  font-family: "MS Sans Serif", Tahoma, "Segoe UI", sans-serif;
-  image-rendering: pixelated;
-  -webkit-font-smoothing: antialiased;
-}
 
 body, html {
   margin: 0;
@@ -17,30 +13,53 @@ body, html {
   width: 100%;
   overflow-x: hidden;
   overflow-y: auto;
-  background-color: #008080;
   user-select: none;
 }
 
-/* Custom scrollbars for retro look */
+/* Default sleek modern scrollbars */
 ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 120, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 120, 120, 0.6);
+}
+
+/* Custom scrollbars for Windows 98 retro look ONLY */
+.os-win98 ::-webkit-scrollbar,
+.landing-view ::-webkit-scrollbar {
   width: 16px;
   height: 16px;
 }
 
-::-webkit-scrollbar-track {
+.os-win98 ::-webkit-scrollbar-track,
+.landing-view ::-webkit-scrollbar-track {
   background: #dfdfdf;
   border: 1px solid #808080;
 }
 
-::-webkit-scrollbar-thumb {
+.os-win98 ::-webkit-scrollbar-thumb,
+.landing-view ::-webkit-scrollbar-thumb {
   background: #c0c0c0;
+  border-radius: 0;
   border-top: 1px solid #fff;
   border-left: 1px solid #fff;
   border-bottom: 1px solid #000;
   border-right: 1px solid #000;
 }
 
-::-webkit-scrollbar-button {
+.os-win98 ::-webkit-scrollbar-button,
+.landing-view ::-webkit-scrollbar-button {
   background: #c0c0c0;
   border-top: 1px solid #fff;
   border-left: 1px solid #fff;

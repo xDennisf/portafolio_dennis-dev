@@ -2,9 +2,8 @@ import React, { useEffect } from 'react';
 import { OSProvider, useOS } from './context/OSContext';
 import { LanguageProvider } from './context/LanguageContext';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
+import { OSThemeProvider } from './context/OSThemeContext';
 import { Desktop } from './components/os/Desktop';
-import { Taskbar } from './components/os/Taskbar';
-import { StartMenu } from './components/os/StartMenu';
 import { LandingPage } from './components/landing/LandingPage';
 import { soundEngine } from './hooks/useSoundEffects';
 
@@ -39,7 +38,7 @@ const AppContent: React.FC = () => {
     return <LandingPage />;
   }
 
-  // Full Screen OS Mode (Windows 98 Desktop)
+  // Full Screen OS Mode (Windows 98, Windows 11, macOS, Ubuntu)
   return (
     <div
       className={`fixed inset-0 w-screen h-screen overflow-hidden font-sans select-none transition-colors duration-200 ${
@@ -48,8 +47,6 @@ const AppContent: React.FC = () => {
       style={{ touchAction: 'none', overscrollBehavior: 'none' }}
     >
       <Desktop />
-      <StartMenu />
-      <Taskbar />
     </div>
   );
 };
@@ -57,11 +54,13 @@ const AppContent: React.FC = () => {
 export function App() {
   return (
     <ThemeProvider>
-      <LanguageProvider>
-        <OSProvider>
-          <AppContent />
-        </OSProvider>
-      </LanguageProvider>
+      <OSThemeProvider>
+        <LanguageProvider>
+          <OSProvider>
+            <AppContent />
+          </OSProvider>
+        </LanguageProvider>
+      </OSThemeProvider>
     </ThemeProvider>
   );
 }

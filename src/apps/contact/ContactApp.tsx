@@ -3,10 +3,17 @@ import confetti from 'canvas-confetti';
 import { soundEngine } from '../../hooks/useSoundEffects';
 import { Win98Icon } from '../../components/ui/Win98Icon';
 import { useLanguage } from '../../context/LanguageContext';
+import { useOSTheme } from '../../context/OSThemeContext';
+import { MacOSContactView } from './MacOSContactView';
 
 export const ContactApp: React.FC = () => {
   const { t } = useLanguage();
+  const { activeOS } = useOSTheme();
   const [copied, setCopied] = useState(false);
+
+  if (activeOS === 'macos') {
+    return <MacOSContactView />;
+  }
   const email = 'dennisaroldo1@gmail.com';
   const website = 'dennisfuentes.dev';
 

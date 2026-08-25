@@ -1,36 +1,30 @@
-/*! Clean Retro 98 stylesheet with standard CSS media queries */
+/*! Scoped Retro 98 stylesheet (.os-win98, .landing-page, .retro98-scope) */
 
-body {
-  color: #222;
+/* Only apply 98 fonts and reset to retro elements */
+.os-win98,
+.landing-view,
+.retro98-scope {
   font-family: "MS Sans Serif", Arial, sans-serif;
   font-size: 12px;
 }
 
-.title-bar,
-.window,
-button,
-input,
-label,
-legend,
-li[role=tab],
-option,
-select,
-table,
-textarea,
-ul.tree-view {
+.os-win98 .window,
+.os-win98 .title-bar,
+.landing-view .window,
+.landing-view .title-bar,
+.retro98-scope .window,
+.retro98-scope .title-bar {
   -webkit-font-smoothing: none;
   font-family: "MS Sans Serif", Arial, sans-serif;
   font-size: 11px;
 }
 
-u {
-  border-bottom: .5px solid #222;
-  text-decoration: none;
-}
-
-button,
-input[type=reset],
-input[type=submit] {
+/* Retro Windows 98 Button Style - STRICTLY SCOPED */
+.os-win98 button.win98-btn,
+.os-win98 .taskbar button,
+.os-win98 .start-menu button,
+.landing-view .win98-btn,
+.retro98-scope button {
   background: silver;
   border: none;
   border-radius: 0;
@@ -42,206 +36,248 @@ input[type=submit] {
   padding: 0 10px;
 }
 
-button:not(:disabled):active,
-input[type=reset]:not(:disabled):active,
-input[type=submit]:not(:disabled):active {
+.os-win98 button.win98-btn:not(:disabled):active,
+.os-win98 .taskbar button:active,
+.landing-view .win98-btn:active,
+.retro98-scope button:not(:disabled):active {
   box-shadow: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px grey;
 }
 
-@media not (hover: hover) {
-  button:not(:disabled):hover,
-  input[type=reset]:not(:disabled):hover,
-  input[type=submit]:not(:disabled):hover {
-    box-shadow: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px grey;
-  }
-}
-
-button:focus,
-input[type=reset]:focus,
-input[type=submit]:focus {
-  outline: 1px dotted #000;
-  outline-offset: -4px;
-}
-
-:disabled,
-:disabled+label,
-input[readonly],
-input[readonly]+label {
-  color: grey;
-}
-
-.window {
+/* Retro Window 98 Frame */
+.os-win98 .window,
+.landing-view .window {
   background: silver;
   box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff;
   padding: 3px;
 }
 
-.title-bar {
+.os-win98 .title-bar,
+.landing-view .title-bar {
   align-items: center;
   background: linear-gradient(90deg, #000080, #1084d0);
   display: flex;
   justify-content: space-between;
-  padding: 3px 2px 3px 3px;
+  padding: 4px 6px;
+  min-height: 28px;
 }
 
-.title-bar.inactive {
+.os-win98 .title-bar.inactive,
+.landing-view .title-bar.inactive {
   background: linear-gradient(90deg, #808080, #b5b5b5);
 }
 
-.title-bar-text {
+.os-win98 .title-bar-text,
+.landing-view .title-bar-text {
   color: #fff;
   font-weight: 700;
-  letter-spacing: 0;
-  margin-right: 24px;
-}
-
-.title-bar-controls {
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  margin-right: 12px;
   display: flex;
-  gap: 2px;
+  align-items: center;
+  line-height: 1;
 }
 
-.title-bar-controls button {
-  display: block;
-  min-height: 14px;
-  min-width: 16px;
+.os-win98 .title-bar-controls,
+.landing-view .title-bar-controls {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.os-win98 .title-bar-controls button,
+.landing-view .title-bar-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 20px;
+  min-width: 20px;
   padding: 0;
   background: silver;
   box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px grey, inset 2px 2px #dfdfdf;
   cursor: pointer;
+  line-height: 1;
 }
 
-.title-bar-controls button:active {
-  padding: 0;
+.os-win98 .title-bar-controls button:not([aria-label]),
+.landing-view .title-bar-controls button:not([aria-label]) {
+  height: 24px;
+  min-height: 24px;
+  width: auto;
+  min-width: max-content;
+  padding: 0 14px;
+  font-size: 11px;
+  white-space: nowrap;
+  gap: 6px;
+  box-sizing: border-box;
+}
+
+.os-win98 .title-bar-controls button:active,
+.landing-view .title-bar-controls button:active {
   box-shadow: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px grey;
 }
 
-.title-bar-controls button:focus {
+.os-win98 .title-bar-controls button:focus,
+.landing-view .title-bar-controls button:focus {
   outline: none;
 }
 
-.title-bar-controls button[aria-label=Minimize] {
+.os-win98 .title-bar-controls button[aria-label=Minimize],
+.landing-view .title-bar-controls button[aria-label=Minimize] {
+  width: 18px;
+  height: 18px;
   background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='6' height='2' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23000' d='M0 0h6v2H0z'/%3E%3C/svg%3E");
-  background-position: bottom 3px left 4px;
+  background-position: bottom 4px center;
   background-repeat: no-repeat;
 }
 
-.title-bar-controls button[aria-label=Maximize] {
+.os-win98 .title-bar-controls button[aria-label=Maximize],
+.landing-view .title-bar-controls button[aria-label=Maximize] {
+  width: 18px;
+  height: 18px;
   background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='9' height='9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M9 0H0v9h9V0zM8 2H1v6h7V2z' fill='%23000'/%3E%3C/svg%3E");
-  background-position: top 2px left 3px;
+  background-position: center;
   background-repeat: no-repeat;
 }
 
-.title-bar-controls button[aria-label=Restore] {
+.os-win98 .title-bar-controls button[aria-label=Restore],
+.landing-view .title-bar-controls button[aria-label=Restore] {
+  width: 18px;
+  height: 18px;
   background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='8' height='9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23000' d='M2 0h6v2H2zM7 2h1v4H7zM2 2h1v1H2zM6 5h1v1H6zM0 3h6v2H0zM5 5h1v4H5zM0 5h1v4H0zM1 8h4v1H1z'/%3E%3C/svg%3E");
-  background-position: top 2px left 3px;
+  background-position: center;
   background-repeat: no-repeat;
 }
 
-.title-bar-controls button[aria-label=Close] {
+.os-win98 .title-bar-controls button[aria-label=Close],
+.landing-view .title-bar-controls button[aria-label=Close] {
+  width: 18px;
+  height: 18px;
   background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='8' height='7' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v1h1v1h1v1h1v1H6V6H5V5H3v1H2v1H0V6h1V5h1V4h1V3H2V2H1V1H0V0z' fill='%23000'/%3E%3C/svg%3E");
-  background-position: top 3px left 4px;
+  background-position: center;
   background-repeat: no-repeat;
 }
 
-.window-body {
+.os-win98 .window-body,
+.landing-view .window-body {
   margin: 4px;
 }
 
 /* ==========================================================================
-   MIDNIGHT OBSIDIAN 98 DARK MODE STYLES (.theme-dark)
+   MIDNIGHT OBSIDIAN 98 DARK MODE STYLES (.theme-dark, .dark, .os-win98, .landing-view)
    ========================================================================== */
 
-.theme-dark body,
-html.theme-dark body {
-  background-color: #0b0f19;
-  color: #f1f5f9;
-}
-
-.theme-dark .window {
+.theme-dark .window,
+.dark .window,
+.os-win98.theme-dark .window,
+.landing-view.theme-dark .window,
+.dark .os-win98 .window,
+.dark .landing-view .window {
   background: #1e293b;
   color: #f1f5f9;
   box-shadow: inset -1px -1px #020617, inset 1px 1px #475569, inset -2px -2px #0f172a, inset 2px 2px #334155;
 }
 
-.theme-dark .title-bar {
+.theme-dark .title-bar,
+.dark .title-bar,
+.os-win98.theme-dark .title-bar,
+.landing-view.theme-dark .title-bar,
+.dark .os-win98 .title-bar,
+.dark .landing-view .title-bar {
   background: linear-gradient(90deg, #1e1b4b, #2563eb);
 }
 
-.theme-dark .title-bar.inactive {
+.theme-dark .title-bar.inactive,
+.dark .title-bar.inactive,
+.os-win98.theme-dark .title-bar.inactive,
+.landing-view.theme-dark .title-bar.inactive,
+.dark .os-win98 .title-bar.inactive,
+.dark .landing-view .title-bar.inactive {
   background: linear-gradient(90deg, #334155, #475569);
 }
 
-.theme-dark .title-bar-text {
+.theme-dark .title-bar-text,
+.dark .title-bar-text,
+.os-win98.theme-dark .title-bar-text,
+.landing-view.theme-dark .title-bar-text,
+.dark .os-win98 .title-bar-text,
+.dark .landing-view .title-bar-text {
   color: #ffffff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
 
-.theme-dark .title-bar-controls button {
-  background: #334155;
-  box-shadow: inset -1px -1px #020617, inset 1px 1px #64748b, inset -2px -2px #0f172a, inset 2px 2px #475569;
-}
-
-.theme-dark .title-bar-controls button:active {
-  box-shadow: inset -1px -1px #64748b, inset 1px 1px #020617, inset -2px -2px #475569, inset 2px 2px #0f172a;
-}
-
-.theme-dark .title-bar-controls button[aria-label=Minimize] {
-  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='6' height='2' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23ffffff' d='M0 0h6v2H0z'/%3E%3C/svg%3E");
-  background-position: bottom 3px left 4px;
-  background-repeat: no-repeat;
-}
-
-.theme-dark .title-bar-controls button[aria-label=Maximize] {
-  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='9' height='9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M9 0H0v9h9V0zM8 2H1v6h7V2z' fill='%23ffffff'/%3E%3C/svg%3E");
-  background-position: top 2px left 3px;
-  background-repeat: no-repeat;
-}
-
-.theme-dark .title-bar-controls button[aria-label=Restore] {
-  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='8' height='9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23ffffff' d='M2 0h6v2H2zM7 2h1v4H7zM2 2h1v1H2zM6 5h1v1H6zM0 3h6v2H0zM5 5h1v4H5zM0 5h1v4H0zM1 8h4v1H1z'/%3E%3C/svg%3E");
-  background-position: top 2px left 3px;
-  background-repeat: no-repeat;
-}
-
-.theme-dark .title-bar-controls button[aria-label=Close] {
-  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='8' height='7' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v1h1v1h1v1h1v1H6V6H5V5H3v1H2v1H0V6h1V5h1V4h1V3H2V2H1V1H0V0z' fill='%23ffffff'/%3E%3C/svg%3E");
-  background-position: top 3px left 4px;
-  background-repeat: no-repeat;
-}
-
-.theme-dark button:not(.title-bar-controls button),
-.theme-dark input[type=reset],
-.theme-dark input[type=submit] {
+.theme-dark .title-bar-controls button,
+.dark .title-bar-controls button,
+.os-win98.theme-dark .title-bar-controls button,
+.landing-view.theme-dark .title-bar-controls button,
+.dark .os-win98 .title-bar-controls button,
+.dark .landing-view .title-bar-controls button {
   background: #334155;
   color: #f8fafc;
   box-shadow: inset -1px -1px #020617, inset 1px 1px #64748b, inset -2px -2px #0f172a, inset 2px 2px #475569;
 }
 
-.theme-dark button:not(:disabled):active,
-.theme-dark input[type=reset]:not(:disabled):active,
-.theme-dark input[type=submit]:not(:disabled):active {
+.theme-dark .title-bar-controls button:active,
+.dark .title-bar-controls button:active,
+.os-win98.theme-dark .title-bar-controls button:active,
+.landing-view.theme-dark .title-bar-controls button:active,
+.dark .os-win98 .title-bar-controls button:active,
+.dark .landing-view .title-bar-controls button:active {
+  background: #1e293b;
   box-shadow: inset -1px -1px #64748b, inset 1px 1px #020617, inset -2px -2px #475569, inset 2px 2px #0f172a;
 }
 
-/* Dark mode scrollbars */
-.theme-dark ::-webkit-scrollbar-track {
-  background: #0f172a;
-  border: 1px solid #334155;
+.theme-dark .title-bar-controls button[aria-label=Minimize],
+.dark .title-bar-controls button[aria-label=Minimize],
+.os-win98.theme-dark .title-bar-controls button[aria-label=Minimize],
+.landing-view.theme-dark .title-bar-controls button[aria-label=Minimize] {
+  width: 18px;
+  height: 18px;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='6' height='2' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23ffffff' d='M0 0h6v2H0z'/%3E%3C/svg%3E");
+  background-position: bottom 4px center;
+  background-repeat: no-repeat;
 }
 
-.theme-dark ::-webkit-scrollbar-thumb {
+.theme-dark .title-bar-controls button[aria-label=Maximize],
+.dark .title-bar-controls button[aria-label=Maximize],
+.os-win98.theme-dark .title-bar-controls button[aria-label=Maximize],
+.landing-view.theme-dark .title-bar-controls button[aria-label=Maximize] {
+  width: 18px;
+  height: 18px;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='9' height='9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M9 0H0v9h9V0zM8 2H1v6h7V2z' fill='%23ffffff'/%3E%3C/svg%3E");
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.theme-dark .title-bar-controls button[aria-label=Restore],
+.dark .title-bar-controls button[aria-label=Restore],
+.os-win98.theme-dark .title-bar-controls button[aria-label=Restore],
+.landing-view.theme-dark .title-bar-controls button[aria-label=Restore] {
+  width: 18px;
+  height: 18px;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='8' height='9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23ffffff' d='M2 0h6v2H2zM7 2h1v4H7zM2 2h1v1H2zM6 5h1v1H6zM0 3h6v2H0zM5 5h1v4H5zM0 5h1v4H0zM1 8h4v1H1z'/%3E%3C/svg%3E");
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.theme-dark .title-bar-controls button[aria-label=Close],
+.dark .title-bar-controls button[aria-label=Close],
+.os-win98.theme-dark .title-bar-controls button[aria-label=Close],
+.landing-view.theme-dark .title-bar-controls button[aria-label=Close] {
+  width: 18px;
+  height: 18px;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='8' height='7' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v1h1v1h1v1h1v1H6V6H5V5H3v1H2v1H0V6h1V5h1V4h1V3H2V2H1V1H0V0z' fill='%23ffffff'/%3E%3C/svg%3E");
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.theme-dark button.win98-btn,
+.dark button.win98-btn,
+.os-win98.theme-dark button.win98-btn,
+.landing-view.theme-dark button.win98-btn,
+.dark .os-win98 button.win98-btn,
+.dark .landing-view button.win98-btn {
   background: #334155;
-  border-top: 1px solid #64748b;
-  border-left: 1px solid #64748b;
-  border-bottom: 1px solid #020617;
-  border-right: 1px solid #020617;
+  color: #f8fafc;
+  box-shadow: inset -1px -1px #020617, inset 1px 1px #64748b, inset -2px -2px #0f172a, inset 2px 2px #475569;
 }
-
-.theme-dark ::-webkit-scrollbar-button {
-  background: #334155;
-  border-top: 1px solid #64748b;
-  border-left: 1px solid #64748b;
-  border-bottom: 1px solid #020617;
-  border-right: 1px solid #020617;
-}
-

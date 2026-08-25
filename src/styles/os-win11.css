@@ -1,0 +1,124 @@
+/* ==========================================================================
+   WINDOWS 11 FLUENT / MICA STYLESHEET (.os-win11)
+   ========================================================================== */
+
+.os-win11 {
+  font-family: "Segoe UI Variable Display", "Segoe UI", "Inter", -apple-system, sans-serif;
+  --win11-accent: #0067c0;
+  --win11-bg-light: #f3f3f3;
+  --win11-bg-dark: #202020;
+}
+
+/* Win11 Window Frame */
+.os-win11 .window {
+  border-radius: 12px;
+  background: rgba(248, 249, 250, 0.92);
+  backdrop-filter: blur(30px) saturate(160%);
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22), 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 0;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.os-win11.dark .window,
+.os-win11 .theme-dark .window {
+  background: rgba(30, 30, 30, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55), 0 6px 16px rgba(0, 0, 0, 0.35);
+  color: #f3f3f3;
+}
+
+/* Win11 Titlebar */
+.os-win11 .title-bar {
+  background: transparent;
+  padding: 8px 12px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.os-win11.dark .title-bar,
+.os-win11 .theme-dark .title-bar {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.os-win11 .title-bar-text {
+  color: #1a1a1a;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.os-win11.dark .title-bar-text,
+.os-win11 .theme-dark .title-bar-text {
+  color: #ffffff;
+}
+
+/* Win11 Titlebar Controls */
+.os-win11 .title-bar-controls {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.os-win11 .title-bar-controls button {
+  width: 44px;
+  height: 32px;
+  min-width: 44px;
+  min-height: 32px;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  color: #333;
+}
+
+.os-win11.dark .title-bar-controls button,
+.os-win11 .theme-dark .title-bar-controls button {
+  color: #eee;
+}
+
+.os-win11 .title-bar-controls button:hover {
+  background: rgba(0, 0, 0, 0.06);
+  box-shadow: none;
+}
+
+.os-win11.dark .title-bar-controls button:hover,
+.os-win11 .theme-dark .title-bar-controls button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.os-win11 .title-bar-controls button.btn-close:hover,
+.os-win11 .title-bar-controls button[aria-label="Close"]:hover {
+  background: #e81123 !important;
+  color: white !important;
+}
+
+/* Win11 Centered Taskbar */
+.os-win11 .win11-taskbar {
+  background: rgba(243, 243, 243, 0.85);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.os-win11.dark .win11-taskbar,
+.os-win11 .theme-dark .win11-taskbar {
+  background: rgba(28, 28, 28, 0.85);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 -2px 14px rgba(0, 0, 0, 0.35);
+}

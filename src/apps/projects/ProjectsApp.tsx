@@ -3,11 +3,18 @@ import type { ExperienceItem } from '../../i18n/translations';
 import { soundEngine } from '../../hooks/useSoundEffects';
 import { Win98Icon } from '../../components/ui/Win98Icon';
 import { useLanguage } from '../../context/LanguageContext';
+import { useOSTheme } from '../../context/OSThemeContext';
+import { MacOSProjectsView } from './MacOSProjectsView';
 
 export const ProjectsApp: React.FC = () => {
   const { t } = useLanguage();
+  const { activeOS } = useOSTheme();
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [url, setUrl] = useState<string>('https://dennisfuentes.dev/projects');
+
+  if (activeOS === 'macos') {
+    return <MacOSProjectsView />;
+  }
 
   const categories = [
     { key: 'all', label: t.projectsApp.categories.all },

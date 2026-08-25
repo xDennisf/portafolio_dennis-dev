@@ -32,8 +32,8 @@ export const StartMenu: React.FC = () => {
   return (
     <div
       onClick={(e) => e.stopPropagation()}
-      className="fixed bottom-8 left-0 z-50 flex bg-[#c0c0c0] dark:bg-[#1e293b] border-2 border-t-white border-l-white border-b-black border-r-black shadow-2xl select-none"
-      style={{ width: '240px' }}
+      className="fixed bottom-10 left-0 z-50 flex bg-[#c0c0c0] dark:bg-[#1e293b] border-2 border-t-white border-l-white border-b-black border-r-black shadow-2xl select-none"
+      style={{ width: '250px' }}
     >
       {/* Left Vertical Windows 98 Banner */}
       <div className="w-8 bg-gradient-to-t from-[#000080] via-[#1084d0] to-[#000080] dark:from-[#1e1b4b] dark:via-[#2563eb] dark:to-[#1e1b4b] flex items-end justify-center pb-3">

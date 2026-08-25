@@ -4,11 +4,18 @@ import { RetroProgressBar } from '../../components/ui/RetroProgressBar';
 import { soundEngine } from '../../hooks/useSoundEffects';
 import { Win98Icon } from '../../components/ui/Win98Icon';
 import { useLanguage } from '../../context/LanguageContext';
+import { useOSTheme } from '../../context/OSThemeContext';
+import { MacOSAboutView } from './MacOSAboutView';
 
 export const AboutApp: React.FC = () => {
   const { t } = useLanguage();
+  const { activeOS } = useOSTheme();
   const [selectedTraitIndex, setSelectedTraitIndex] = useState<number>(0);
   const [url, setUrl] = useState<string>('https://dennisfuentes.dev/about');
+
+  if (activeOS === 'macos') {
+    return <MacOSAboutView />;
+  }
 
   const traits = t.aboutApp.traits;
 

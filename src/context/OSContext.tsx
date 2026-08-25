@@ -40,13 +40,46 @@ export const OSProvider: React.FC<{ children: React.ReactNode }> = ({ children }
   const [isStartMenuOpen, setIsStartMenuOpen] = useState<boolean>(false);
   const [isMuted, setIsMuted] = useState<boolean>(false);
 
-  // Initialize windows from registry
+  // Helper to compute responsive window dimensions and centered position on screen
+  const getResponsiveWindowConfig = (
+    width: number,
+    height: number,
+    minWidth: number = 320,
+    minHeight: number = 280
+  ): { position: WindowPosition; size: WindowSize } => {
+    if (typeof window !== 'undefined') {
+      const screenW = window.innerWidth;
+      const screenH = window.innerHeight;
+
+      // Fit full content comfortably, clamp cleanly to viewport bounds if on smaller screens
+      const targetW = Math.min(width, Math.max(minWidth, Math.round(screenW * 0.92)));
+      const targetH = Math.min(height, Math.max(minHeight, Math.round(screenH * 0.84)));
+
+      const x = Math.max(10, Math.round((screenW - targetW) / 2));
+      const y = Math.max(36, Math.round((screenH - targetH) / 2));
+      return {
+        position: { x, y },
+        size: { width: targetW, height: targetH },
+      };
+    }
+    return { position: { x: 60, y: 60 }, size: { width, height } };
+  };
+
+  // Initialize windows from registry centered
   const [windows, setWindows] = useState<Record<WindowId, WindowState>>(() => {
     const initial: Record<string, WindowState> = {};
     let initialZ = 10;
 
     Object.entries(APPS_REGISTRY).forEach(([key, app]) => {
       const id = key as WindowId;
+      const defaultSize = { ...app.defaultSize };
+      const cfg = getResponsiveWindowConfig(
+        defaultSize.width,
+        defaultSize.height,
+        app.minWidth,
+        app.minHeight
+      );
+
       initial[id] = {
         id,
         title: app.title,
@@ -55,12 +88,12 @@ export const OSProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         isMinimized: false,
         isMaximized: false,
         zIndex: initialZ++,
-        position: { ...app.defaultPosition },
-        size: { ...app.defaultSize },
+        position: cfg.position,
+        size: cfg.size,
         minWidth: app.minWidth,
         minHeight: app.minHeight,
-        defaultPosition: { ...app.defaultPosition },
-        defaultSize: { ...app.defaultSize },
+        defaultPosition: cfg.position,
+        defaultSize: cfg.size,
       };
     });
 
@@ -103,22 +136,59 @@ export const OSProvider: React.FC<{ children: React.ReactNode }> = ({ children }
   }, []);
 
   const openWindow = useCallback((id: WindowId) => {
-    soundEngine.playWindowOpen();
-    setHighestZIndex((prev) => {
-      const nextZ = prev + 1;
-      setWindows((curr) => ({
-        ...curr,
-        [id]: {
-          ...curr[id],
-          isOpen: true,
-          isMinimized: false,
-          zIndex: nextZ,
-        },
-      }));
-      return nextZ;
+    setWindows((curr) => {
+      const win = curr[id];
+      // If window is ALREADY OPEN: just focus/bring to front (preserve user's moved position/size)
+      if (win?.isOpen) {
+        soundEngine.playClick();
+        setHighestZIndex((prev) => {
+          const nextZ = prev + 1;
+          setWindows((latest) => ({
+            ...latest,
+            [id]: {
+              ...latest[id],
+              zIndex: nextZ,
+              isMinimized: false,
+            },
+          }));
+          return nextZ;
+        });
+        setActiveWindowId(id);
+        setIsStartMenuOpen(false);
+        return curr;
+      }
+
+      // If NOT OPEN: play open sound, compute centered responsive size, open and focus
+      soundEngine.playWindowOpen();
+      setHighestZIndex((prev) => {
+        const nextZ = prev + 1;
+        const appCfg = APPS_REGISTRY[id];
+        const baseWidth = appCfg ? appCfg.defaultSize.width : (win?.size?.width ?? 720);
+        const baseHeight = appCfg ? appCfg.defaultSize.height : (win?.size?.height ?? 500);
+        const responsiveCfg = getResponsiveWindowConfig(
+          baseWidth,
+          baseHeight,
+          win?.minWidth,
+          win?.minHeight
+        );
+
+        setWindows((latest) => ({
+          ...latest,
+          [id]: {
+            ...latest[id],
+            isOpen: true,
+            isMinimized: false,
+            zIndex: nextZ,
+            position: responsiveCfg.position,
+            size: responsiveCfg.size,
+          },
+        }));
+        return nextZ;
+      });
+      setActiveWindowId(id);
+      setIsStartMenuOpen(false);
+      return curr;
     });
-    setActiveWindowId(id);
-    setIsStartMenuOpen(false);
   }, []);
 
   const closeWindow = useCallback((id: WindowId) => {
