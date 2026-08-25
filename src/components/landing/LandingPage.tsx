@@ -3,15 +3,36 @@ import { useOS } from '../../context/OSContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { soundEngine } from '../../hooks/useSoundEffects';
 import { Win98Icon } from '../ui/Win98Icon';
-import confetti from 'canvas-confetti';
+import { LanguageSelector } from '../ui/LanguageSelector';
 
 export const LandingPage: React.FC = () => {
   const { switchToOS, isMuted, toggleMute } = useOS();
-  const { language, setLanguage, t } = useLanguage();
+  const { t } = useLanguage();
   const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
-  const [copied, setCopied] = useState(false);
+  const [selectedFolder, setSelectedFolder] = useState<string>('all');
+  const [clippyOpen, setClippyOpen] = useState(false);
+  const [clippyMsgIndex, setClippyMsgIndex] = useState(0);
 
-  const projects = t.landing.featuredProjects.projects;
+  const clippyMessages = t.clippy.landingMessages;
+
+  const handleNextClippyTip = () => {
+    soundEngine.playDing();
+    setClippyOpen(true);
+    setClippyMsgIndex((prev) => (prev + 1) % clippyMessages.length);
+  };
+
+  const handleToggleClippy = () => {
+    soundEngine.playDing();
+    setClippyOpen((prev) => !prev);
+  };
+
+  const projects = t.projectsList;
+
+  const visibleProjects = projects.filter((p) =>
+    selectedFolder === 'all' ? true : p.category === selectedFolder
+  );
+
+  const activeProject = projects[currentProjectIndex] || projects[0];
 
   const handleNextProject = () => {
     soundEngine.playClick();
@@ -23,19 +44,12 @@ export const LandingPage: React.FC = () => {
     setCurrentProjectIndex((prev) => (prev - 1 + projects.length) % projects.length);
   };
 
-  const handleCopyEmail = () => {
+  const handleContactAction = (subject = 'Contacto - Dennis Fuentes FullStack') => {
     soundEngine.playDing();
-    navigator.clipboard.writeText('dennisaroldo1@gmail.com');
-    setCopied(true);
-    confetti({
-      particleCount: 50,
-      spread: 60,
-      origin: { y: 0.8 },
-    });
-    setTimeout(() => setCopied(false), 2500);
+    const encodedSubject = encodeURIComponent(subject);
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=dennisaroldo1@gmail.com&su=${encodedSubject}`;
+    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
   };
-
-  const activeProject = projects[currentProjectIndex] || projects[0];
 
   return (
     <div className="min-h-screen w-full bg-[#008080] text-black font-sans select-none overflow-x-hidden p-2 sm:p-4 md:p-6 lg:p-8 flex justify-center">
@@ -46,7 +60,7 @@ export const LandingPage: React.FC = () => {
         <div className="title-bar">
           <div className="title-bar-text flex items-center gap-1.5 font-bold">
             <Win98Icon name="logo" size={14} />
-            <span>{t.landing.pageTitle}</span>
+            <span>Dennis Fuentes - Portfolio</span>
           </div>
           <div className="title-bar-controls">
             <button aria-label="Minimize" />
@@ -56,88 +70,81 @@ export const LandingPage: React.FC = () => {
         </div>
 
         {/* ================= HEADER NAVBAR / TOOLBAR ================= */}
-        <header className="bg-[#c0c0c0] p-1 border border-t-white border-l-white border-b-[#808080] border-r-[#808080] flex flex-wrap items-center justify-between gap-1 text-xs">
-          {/* Left Brand Badge */}
-          <div className="flex items-center gap-1 px-2 py-0.5 bg-[#dfdfdf] border border-t-[#808080] border-l-[#808080] border-b-white border-r-white font-mono font-bold text-xs">
-            <span className="text-[#000080]">&lt;/&gt;</span>
-            <span>{t.landing.brandBadge}</span>
+        <header className="bg-[#c0c0c0] p-1 border border-t-white border-l-white border-b-[#808080] border-r-[#808080] flex flex-col md:flex-row md:items-center justify-between gap-1.5 text-xs">
+          {/* Top Row on Mobile: Brand on Left, Language & Sound on Right */}
+          <div className="flex items-center justify-between gap-2 w-full md:w-auto">
+            {/* Left Brand Badge */}
+            <div className="flex items-center gap-1 px-2 py-0.5 bg-[#dfdfdf] border border-t-[#808080] border-l-[#808080] border-b-white border-r-white font-mono font-bold text-xs shrink-0">
+              <span className="text-[#000080]">&lt;/&gt;</span>
+              <span className="truncate max-w-[180px] sm:max-w-none">DENNISFUENTES_DEV.EXE</span>
+            </div>
+
+            {/* Mobile Controls (Language Dropdown + Audio Mute) */}
+            <div className="flex md:hidden items-center gap-1 shrink-0">
+              <LanguageSelector compact />
+              <button
+                onClick={toggleMute}
+                className="p-1 border border-t-white border-l-white border-b-[#808080] border-r-[#808080] bg-[#c0c0c0] active:border-t-[#808080] active:border-l-[#808080] active:border-b-white active:border-r-white flex items-center justify-center cursor-pointer shrink-0"
+                title={isMuted ? 'Activar sonido' : 'Silenciar sonido'}
+              >
+                <Win98Icon name={isMuted ? 'mute' : 'speaker'} size={15} />
+              </button>
+            </div>
           </div>
 
-          {/* Navigation Links as 3D Buttons */}
-          <nav className="hidden md:flex items-center gap-1">
+          {/* Section Navigation Links: Hidden on Mobile, Centered on Desktop */}
+          <nav className="hidden md:flex items-center justify-center gap-1 flex-1 px-1">
             <a
               href="#hero"
               onClick={() => soundEngine.playClick()}
-              className="px-2.5 py-0.5 border border-t-white border-l-white border-b-[#808080] border-r-[#808080] bg-[#c0c0c0] hover:bg-[#dfdfdf] active:border-t-[#808080] active:border-l-[#808080] active:border-b-white active:border-r-white font-bold"
+              className="px-2.5 py-0.5 border border-t-white border-l-white border-b-[#808080] border-r-[#808080] bg-[#c0c0c0] hover:bg-[#dfdfdf] active:border-t-[#808080] active:border-l-[#808080] active:border-b-white active:border-r-white font-bold shrink-0 text-center"
             >
-              {t.landing.nav.skills}
+              INICIO
             </a>
             <a
               href="#projects"
               onClick={() => soundEngine.playClick()}
-              className="px-2.5 py-0.5 border border-t-white border-l-white border-b-[#808080] border-r-[#808080] bg-[#c0c0c0] hover:bg-[#dfdfdf] active:border-t-[#808080] active:border-l-[#808080] active:border-b-white active:border-r-white font-bold"
+              className="px-2.5 py-0.5 border border-t-white border-l-white border-b-[#808080] border-r-[#808080] bg-[#c0c0c0] hover:bg-[#dfdfdf] active:border-t-[#808080] active:border-l-[#808080] active:border-b-white active:border-r-white font-bold shrink-0 text-center"
             >
-              {t.landing.nav.projects}
+              {t.featuredProjects}
+            </a>
+            <a
+              href="#skills"
+              onClick={() => soundEngine.playClick()}
+              className="px-2.5 py-0.5 border border-t-white border-l-white border-b-[#808080] border-r-[#808080] bg-[#c0c0c0] hover:bg-[#dfdfdf] active:border-t-[#808080] active:border-l-[#808080] active:border-b-white active:border-r-white font-bold shrink-0 text-center"
+            >
+              {t.skills}
             </a>
             <a
               href="#experience"
               onClick={() => soundEngine.playClick()}
-              className="px-2.5 py-0.5 border border-t-white border-l-white border-b-[#808080] border-r-[#808080] bg-[#c0c0c0] hover:bg-[#dfdfdf] active:border-t-[#808080] active:border-l-[#808080] active:border-b-white active:border-r-white font-bold"
+              className="px-2.5 py-0.5 border border-t-white border-l-white border-b-[#808080] border-r-[#808080] bg-[#c0c0c0] hover:bg-[#dfdfdf] active:border-t-[#808080] active:border-l-[#808080] active:border-b-white active:border-r-white font-bold shrink-0 text-center"
             >
-              {t.landing.nav.experience}
-            </a>
-            <a
-              href="#certifications"
-              onClick={() => soundEngine.playClick()}
-              className="px-2.5 py-0.5 border border-t-white border-l-white border-b-[#808080] border-r-[#808080] bg-[#c0c0c0] hover:bg-[#dfdfdf] active:border-t-[#808080] active:border-l-[#808080] active:border-b-white active:border-r-white font-bold"
-            >
-              {t.landing.nav.certifications}
+              {t.experience}
             </a>
           </nav>
 
-          {/* Right Action Buttons */}
-          <div className="flex items-center gap-1.5">
-            {/* Retro Language Switcher (ES | EN) */}
-            <div
-              className="flex items-center bg-[#c0c0c0] border border-[#808080] p-0.5 shadow-[inset_1px_1px_0px_#000]"
-              title={language === 'es' ? 'Cambiar a Inglés' : 'Switch to Spanish'}
-            >
+          {/* Action Tools: Desktop Right Toolbar + Mobile Dedicated Full-Width OS Button */}
+          <div className="flex items-center gap-1 shrink-0 w-full md:w-auto">
+            {/* Desktop Controls (Hidden on Mobile) */}
+            <div className="hidden md:flex items-center gap-1">
+              <LanguageSelector compact />
               <button
-                onClick={() => setLanguage('es')}
-                className={`px-1.5 py-0.5 text-[11px] font-bold font-mono cursor-pointer transition-none ${language === 'es'
-                  ? 'bg-[#000080] text-white border border-t-black border-l-black border-b-white border-r-white'
-                  : 'bg-[#c0c0c0] text-black hover:bg-[#dfdfdf]'
-                  }`}
+                onClick={toggleMute}
+                className="p-1 border border-t-white border-l-white border-b-[#808080] border-r-[#808080] bg-[#c0c0c0] active:border-t-[#808080] active:border-l-[#808080] active:border-b-white active:border-r-white flex items-center justify-center cursor-pointer shrink-0"
+                title={isMuted ? 'Activar sonido' : 'Silenciar sonido'}
               >
-                ES
-              </button>
-              <button
-                onClick={() => setLanguage('en')}
-                className={`px-1.5 py-0.5 text-[11px] font-bold font-mono cursor-pointer transition-none ${language === 'en'
-                  ? 'bg-[#000080] text-white border border-t-black border-l-black border-b-white border-r-white'
-                  : 'bg-[#c0c0c0] text-black hover:bg-[#dfdfdf]'
-                  }`}
-              >
-                EN
+                <Win98Icon name={isMuted ? 'mute' : 'speaker'} size={15} />
               </button>
             </div>
 
-            {/* Mute Audio Button */}
-            <button
-              onClick={toggleMute}
-              className="p-1 border border-t-white border-l-white border-b-[#808080] border-r-[#808080] bg-[#c0c0c0] active:border-t-[#808080] active:border-l-[#808080] active:border-b-white active:border-r-white flex items-center justify-center cursor-pointer"
-              title={isMuted ? t.common.soundMuted : t.common.soundActive}
-            >
-              <Win98Icon name={isMuted ? 'mute' : 'speaker'} size={15} />
-            </button>
-
-            {/* Switch to Full OS Mode */}
+            {/* Switch to OS Mode Button (Full width on Mobile, Compact on Desktop) */}
             <button
               onClick={switchToOS}
-              className="px-3 py-1 font-bold text-xs border border-t-white border-l-white border-b-black border-r-black bg-[#dfdfdf] hover:bg-white active:border-t-black active:border-l-black active:border-b-white active:border-r-white flex items-center gap-1.5 cursor-pointer shadow-sm"
+              className="w-full md:w-auto px-3 py-1 font-bold text-xs border border-t-white border-l-white border-b-black border-r-black bg-[#dfdfdf] hover:bg-white active:border-t-black active:border-l-black active:border-b-white active:border-r-white flex items-center justify-center gap-1.5 cursor-pointer shadow-sm shrink-0 text-[#000080]"
             >
-              <Win98Icon name="logo" size={15} />
-              <span>{t.common.openOsMode}</span>
+              <Win98Icon name="logo" size={14} />
+              <span>{t.switchToOS}</span>
             </button>
           </div>
         </header>
@@ -149,7 +156,7 @@ export const LandingPage: React.FC = () => {
             <div className="title-bar">
               <div className="title-bar-text flex items-center gap-1">
                 <Win98Icon name="notepad" size={13} />
-                <span>C:\DEVELOPER\BIO.TXT</span>
+                <span>C:\DENNISFUENTES\BIO.TXT</span>
               </div>
             </div>
 
@@ -164,17 +171,17 @@ export const LandingPage: React.FC = () => {
               <div className="space-y-3">
                 {/* Tag Pill */}
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#000080] text-white border border-t-white border-l-white border-b-black border-r-black text-xs font-mono font-bold">
-                  <span>{t.landing.hero.tag}</span>
+                  <span>{t.heyImDennis}</span>
                 </div>
 
                 {/* Main Headline */}
                 <h1 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-black leading-none">
-                  {t.landing.hero.role1}<br />{t.landing.hero.role2}
+                  {t.softwareDeveloper}
                 </h1>
 
                 {/* Subtitle */}
                 <p className="text-xs sm:text-sm font-sans text-gray-800 leading-relaxed max-w-md">
-                  {t.landing.hero.bio}
+                  {t.bio}
                 </p>
 
                 {/* Action Buttons */}
@@ -184,46 +191,81 @@ export const LandingPage: React.FC = () => {
                     onClick={() => soundEngine.playClick()}
                     className="px-4 py-1.5 bg-[#c0c0c0] hover:bg-[#dfdfdf] text-black border border-t-white border-l-white border-b-black border-r-black active:border-t-black active:border-l-black active:border-b-white active:border-r-white text-xs font-bold uppercase flex items-center gap-1 cursor-pointer"
                   >
-                    <span>{t.landing.hero.viewWork}</span>
+                    <span>{t.viewWork}</span>
                     <span>↗</span>
                   </a>
 
-                  <button
-                    onClick={handleCopyEmail}
-                    className="px-4 py-1.5 bg-[#c0c0c0] hover:bg-[#dfdfdf] text-black border border-t-white border-l-white border-b-black border-r-black active:border-t-black active:border-l-black active:border-b-white active:border-r-white text-xs font-bold uppercase flex items-center gap-1 cursor-pointer"
+                  <a
+                    href="https://mail.google.com/mail/?view=cm&fs=1&to=dennisaroldo1@gmail.com&su=Solicitud%20de%20CV%20-%20Dennis%20Fuentes%20FullStack"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => soundEngine.playDing()}
+                    className="px-4 py-1.5 bg-[#c0c0c0] hover:bg-[#dfdfdf] text-black border border-t-white border-l-white border-b-black border-r-black active:border-t-black active:border-l-black active:border-b-white active:border-r-white text-xs font-bold uppercase flex items-center gap-1 cursor-pointer no-underline"
                   >
-                    <span>{t.landing.hero.downloadResume}</span>
+                    <span>{t.downloadResume}</span>
                     <span>↓</span>
-                  </button>
+                  </a>
                 </div>
               </div>
 
               {/* Social Connect */}
               <div className="pt-4 border-t border-dashed border-gray-300">
-                <div className="text-[11px] font-bold text-gray-700 uppercase mb-1.5">
-                  {t.landing.hero.connectWithMe}
+                <div className="text-[11px] font-bold text-gray-700 uppercase mb-2">
+                  {t.connectWithMe}
                 </div>
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-2">
                   {[
-                    { icon: 'folder', label: 'GitHub', link: 'https://github.com' },
-                    { icon: 'about', label: 'LinkedIn', link: 'https://linkedin.com' },
-                    { icon: 'mail', label: 'Email', onClick: handleCopyEmail },
-                    { icon: 'trash', label: 'Humour', onClick: () => soundEngine.playDing() },
+                    {
+                      name: 'GitHub',
+                      tag: 'xDennisf',
+                      icon: 'folder',
+                      link: 'https://github.com/xDennisf',
+                    },
+                    {
+                      name: 'LinkedIn',
+                      tag: 'Dennis Fuentes',
+                      icon: 'about',
+                      link: 'https://www.linkedin.com/in/dennis-fuentes-442065166/',
+                    },
+                    {
+                      name: 'Email',
+                      tag: 'Gmail',
+                      icon: 'contact',
+                      onClick: () => handleContactAction(),
+                    },
                   ].map((s, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => {
-                        if (s.onClick) s.onClick();
-                        else {
-                          soundEngine.playClick();
-                          window.open(s.link, '_blank');
-                        }
-                      }}
-                      className="w-8 h-8 bg-[#c0c0c0] hover:bg-[#dfdfdf] border border-t-white border-l-white border-b-black border-r-black active:border-t-black active:border-l-black active:border-b-white active:border-r-white flex items-center justify-center cursor-pointer"
-                      title={s.label}
-                    >
-                      <Win98Icon name={s.icon} size={18} />
-                    </button>
+                    s.link ? (
+                      <a
+                        key={idx}
+                        href={s.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => soundEngine.playClick()}
+                        className="px-2.5 py-1 bg-[#c0c0c0] hover:bg-white text-black border border-t-white border-l-white border-b-black border-r-black active:border-t-black active:border-l-black active:border-b-white active:border-r-white flex items-center gap-1.5 cursor-pointer no-underline text-xs font-bold font-sans shadow-sm"
+                        title={`Abrir ${s.name}: ${s.link}`}
+                      >
+                        <Win98Icon name={s.icon} size={15} />
+                        <span className="tracking-tight">{s.name}</span>
+                        <span className="text-[10px] text-gray-600 font-mono font-normal bg-[#dfdfdf] px-1 border border-[#808080]">
+                          {s.tag}
+                        </span>
+                      </a>
+                    ) : (
+                      <button
+                        key={idx}
+                        onClick={() => {
+                          if (s.onClick) s.onClick();
+                        }}
+                        className="px-2.5 py-1 bg-[#c0c0c0] hover:bg-white text-black border border-t-white border-l-white border-b-black border-r-black active:border-t-black active:border-l-black active:border-b-white active:border-r-white flex items-center gap-1.5 cursor-pointer text-xs font-bold font-sans shadow-sm"
+                        title={s.name}
+                      >
+                        <Win98Icon name={s.icon} size={15} />
+                        <span className="tracking-tight">{s.name}</span>
+                        <span className="text-[10px] text-gray-600 font-mono font-normal bg-[#dfdfdf] px-1 border border-[#808080]">
+                          {s.tag}
+                        </span>
+                      </button>
+                    )
                   ))}
                 </div>
               </div>
@@ -235,7 +277,7 @@ export const LandingPage: React.FC = () => {
             <div className="title-bar">
               <div className="title-bar-text flex items-center gap-1">
                 <Win98Icon name="paint" size={13} />
-                <span>{t.landing.hero.paintTitle}</span>
+                <span>MS Paint - Portrait.bmp</span>
               </div>
               <div className="title-bar-controls">
                 <button aria-label="Minimize" />
@@ -243,21 +285,22 @@ export const LandingPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Canvas / Portrait Area */}
-            <div className="p-3 bg-[#808080] border-2 border-[#808080] flex flex-col items-center justify-center">
-              <div className="bg-white p-2 border-2 border-black shadow-md w-full max-w-[220px] flex flex-col items-center">
-                <div className="w-20 h-20 bg-gradient-to-tr from-[#000080] via-[#1084d0] to-[#38bdf8] rounded-full border border-black flex items-center justify-center text-4xl shadow-inner mb-1">
-                  👨‍💻
-                </div>
-                <span className="font-bold text-xs text-[#000080]">Dennis Fuentes</span>
-                <span className="text-[10px] text-gray-600 font-mono">Fullstack Developer</span>
+            {/* Canvas / Portrait Area: Palette on the Left + Presentation Image taking the rest proportionally */}
+            <div className="p-2 bg-[#808080] border-2 border-[#808080] flex items-stretch gap-2 shadow-[inset_1px_1px_0px_#000] flex-1 min-h-[160px]">
+              {/* Color Palette on the Left Side (2 cols x 7 rows) */}
+              <div className="grid grid-cols-2 gap-1 bg-white p-1.5 border border-black shrink-0 shadow-sm content-center">
+                {['#000', '#808080', '#800000', '#808000', '#008000', '#008080', '#000080', '#fff', '#c0c0c0', '#f00', '#ff0', '#0f0', '#0ff', '#00f'].map((c, i) => (
+                  <div key={i} className="w-4 h-3.5 border border-gray-400" style={{ backgroundColor: c }} />
+                ))}
               </div>
 
-              {/* Paint Palette Row */}
-              <div className="grid grid-rows-2 grid-flow-col gap-0.5 bg-white p-1 border border-black mt-2">
-                {['#000', '#808080', '#800000', '#808000', '#008000', '#008080', '#000080', '#fff', '#c0c0c0', '#f00', '#ff0', '#0f0', '#0ff', '#00f'].map((c, i) => (
-                  <div key={i} className="w-3.5 h-3 border border-gray-400" style={{ backgroundColor: c }} />
-                ))}
+              {/* Presentation Portrait Image occupying full remaining space */}
+              <div className="bg-white p-3 border-2 border-black shadow-md flex-1 flex flex-col items-center justify-center">
+                <div className="w-20 h-20 bg-gradient-to-tr from-[#000080] via-[#1084d0] to-[#38bdf8] rounded-full border border-black flex items-center justify-center text-4xl shadow-inner mb-1.5">
+                  👨‍💻
+                </div>
+                <span className="font-bold text-sm text-[#000080]">Dennis Fuentes</span>
+                <span className="text-xs text-gray-600 font-mono">FullStack Developer</span>
               </div>
             </div>
 
@@ -265,174 +308,403 @@ export const LandingPage: React.FC = () => {
             <div className="bg-[#000080] border-2 border-[#808080] p-2.5 text-white font-mono text-[11px] leading-tight select-text shadow-[inset_1px_1px_0px_#000]">
               <div className="text-yellow-300 font-bold mb-1">&gt; const developer = &#123;</div>
               <div className="pl-3 space-y-0.5 text-gray-200">
-                <div>code: <span className="text-cyan-300">{t.landing.hero.codeSnippet.code}</span>,</div>
-                <div>builds: <span className="text-cyan-300">{t.landing.hero.codeSnippet.builds}</span>,</div>
-                <div>deploy: <span className="text-cyan-300">{t.landing.hero.codeSnippet.deploy}</span>,</div>
-                <div>passion: <span className="text-cyan-300">{t.landing.hero.codeSnippet.passion}</span></div>
+                <div>code: <span className="text-cyan-300">'{t.codeSnippet.code}'</span>,</div>
+                <div>builds: <span className="text-cyan-300">'{t.codeSnippet.builds}'</span>,</div>
+                <div>deploy: <span className="text-cyan-300">'{t.codeSnippet.deploy}'</span>,</div>
+                <div>passion: <span className="text-cyan-300">'{t.codeSnippet.passion}'</span></div>
               </div>
               <div className="text-yellow-300 font-bold mt-1">&#125;;</div>
             </div>
           </div>
         </section>
 
-        {/* ================= SKILLS TICKER / BAR ================= */}
-        <section id="skills" className="window bg-[#c0c0c0] p-1 flex flex-col sm:flex-row items-stretch">
-          {/* Left Navy Blue Label Box */}
-          <div className="bg-[#000080] text-white font-bold uppercase px-4 py-2 flex items-center gap-1.5 shrink-0 border border-[#808080] text-xs">
-            <Win98Icon name="folder" size={15} />
-            <span>{t.landing.skills.sectionTitle}</span>
+        {/* ================= SECTION: FEATURED PROJECTS (WINDOWS 98 EXPLORER) ================= */}
+        <section id="projects" className="window bg-[#c0c0c0] p-1 flex flex-col space-y-1">
+          {/* Explorer Title Bar */}
+          <div className="title-bar">
+            <div className="title-bar-text flex items-center gap-1.5 font-bold">
+              <Win98Icon name="explorer" size={14} />
+              <span>
+                {t.explorer.title}{selectedFolder !== 'all' ? `\\${selectedFolder}` : ''}
+              </span>
+            </div>
+            <div className="title-bar-controls">
+              <button aria-label="Minimize" />
+              <button aria-label="Maximize" />
+              <button aria-label="Close" />
+            </div>
           </div>
 
-          {/* Horizontal Tech Badges */}
-          <div className="flex-1 p-2 flex flex-wrap items-center justify-around gap-2 bg-white border border-t-[#808080] border-l-[#808080] border-b-white border-r-white shadow-[inset_1px_1px_0px_#000]">
-            {[
-              { name: 'React', icon: 'about' },
-              { name: 'TypeScript', icon: 'doc' },
-              { name: 'Node.js', icon: 'restart' },
-              { name: 'Tailwind CSS', icon: 'paint' },
-              { name: 'PostgreSQL', icon: 'explorer' },
-              { name: 'Git & GitHub', icon: 'folder' },
-            ].map((skill, i) => (
-              <div
-                key={i}
-                className="flex items-center gap-1.5 px-2 py-1 bg-[#dfdfdf] border border-t-white border-l-white border-b-[#808080] border-r-[#808080] cursor-default hover:bg-white"
-              >
-                <Win98Icon name={skill.icon} size={16} />
-                <span className="font-bold text-xs text-black">{skill.name}</span>
+          {/* Windows 98 Explorer Menu Bar */}
+          <div className="flex items-center gap-3 px-2 py-0.5 border-b border-[#808080] bg-[#c0c0c0] text-[11px] select-none text-black">
+            <span className="cursor-pointer hover:bg-[#000080] hover:text-white px-1 font-sans">{t.explorer.menu.file}</span>
+            <span className="cursor-pointer hover:bg-[#000080] hover:text-white px-1 font-sans">{t.explorer.menu.edit}</span>
+            <span className="cursor-pointer hover:bg-[#000080] hover:text-white px-1 font-sans">{t.explorer.menu.view}</span>
+            <span className="cursor-pointer hover:bg-[#000080] hover:text-white px-1 font-sans">{t.explorer.menu.tools}</span>
+            <span className="cursor-pointer hover:bg-[#000080] hover:text-white px-1 font-sans">{t.explorer.menu.help}</span>
+          </div>
+
+          {/* Address Toolbar */}
+          <div className="flex items-center gap-2 px-2 py-1 bg-[#c0c0c0] border-b border-[#808080] text-xs">
+            <span className="text-[11px] font-bold text-gray-700 font-sans">{t.explorer.address}</span>
+            <div className="flex-1 bg-white border border-[#808080] shadow-[inset_1px_1px_0px_#000] px-2 py-0.5 flex items-center gap-1.5 font-mono text-[11px] text-black">
+              <Win98Icon name="folder" size={13} />
+              <span>C:\Projects\{selectedFolder !== 'all' ? selectedFolder : ''}</span>
+            </div>
+          </div>
+
+          {/* Main Dual-Pane Explorer Window Container */}
+          <div className="grid grid-cols-1 md:grid-cols-12 border-2 border-[#808080] bg-white shadow-[inset_1px_1px_0px_#000] min-h-[460px]">
+            {/* Left Pane: Folders Tree (md:col-span-4 lg:col-span-3) */}
+            <div className="md:col-span-4 lg:col-span-3 border-r-2 border-[#808080] bg-[#dfdfdf] p-2 flex flex-col justify-between text-xs select-none">
+              <div className="space-y-1.5">
+                {/* Folders Pane Header */}
+                <div className="flex items-center justify-between pb-1 mb-1 border-b border-[#808080] font-bold text-[11px] text-gray-800">
+                  <span className="font-sans">{t.explorer.foldersTitle}</span>
+                  <span className="font-mono text-[10px] text-gray-500">{t.explorer.treeView}</span>
+                </div>
+
+                {/* Tree Root: Desktop */}
+                <div className="space-y-1 font-sans text-xs">
+                  <div className="flex items-center gap-1.5 text-black font-bold pl-1">
+                    <Win98Icon name="explorer" size={14} />
+                    <span>{t.explorer.desktop}</span>
+                  </div>
+
+                  {/* Root: C: Drive */}
+                  <div className="pl-3.5 space-y-1 border-l border-dotted border-gray-500 ml-2">
+                    <div className="flex items-center gap-1.5 font-bold text-[#000080]">
+                      <Win98Icon name="projects" size={14} />
+                      <span>{t.explorer.projectsRoot}</span>
+                    </div>
+
+                    {/* Folder Categories */}
+                    <div className="pl-3.5 space-y-1 border-l border-dotted border-gray-500 ml-2">
+                      {[
+                        { key: 'all', label: t.explorer.allFolders, count: projects.length },
+                        { key: 'Web', label: t.explorer.webFolder, count: projects.filter(p => p.category === 'Web').length },
+                        { key: 'Fullstack', label: t.explorer.fullstackFolder, count: projects.filter(p => p.category === 'Fullstack').length },
+                        { key: 'Design', label: t.explorer.designFolder, count: projects.filter(p => p.category === 'Design').length },
+                      ].map((folder) => {
+                        const isFolderSelected = selectedFolder === folder.key;
+                        return (
+                          <div
+                            key={folder.key}
+                            onClick={() => {
+                              soundEngine.playClick();
+                              setSelectedFolder(folder.key);
+                              const matching = projects.filter(p => folder.key === 'all' || p.category === folder.key);
+                              if (matching.length > 0) {
+                                const idx = projects.findIndex(p => p.id === matching[0].id);
+                                if (idx !== -1) setCurrentProjectIndex(idx);
+                              }
+                            }}
+                            className={`flex items-center justify-between gap-1 px-1.5 py-1 rounded cursor-pointer transition-none ${
+                              isFolderSelected
+                                ? 'bg-[#000080] text-white font-bold'
+                                : 'hover:bg-gray-300 text-black'
+                            }`}
+                          >
+                            <div className="flex items-center gap-1.5 truncate">
+                              <Win98Icon name="folder" size={13} />
+                              <span className="truncate">{folder.label}</span>
+                            </div>
+                            <span className={`text-[10px] font-mono px-1 ${
+                              isFolderSelected ? 'text-yellow-300 font-bold' : 'text-gray-600'
+                            }`}>
+                              [{folder.count}]
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
               </div>
-            ))}
+
+              {/* Bottom Tip in Folders Pane */}
+              <div className="pt-2 mt-3 border-t border-[#808080] text-[10px] text-gray-600 font-mono">
+                <div>{t.explorer.dirLabel}</div>
+                <div>{t.explorer.capacityLabel}</div>
+              </div>
+            </div>
+
+            {/* Right Pane: Files Table + Live Selected Preview (md:col-span-8 lg:col-span-9) */}
+            <div className="md:col-span-8 lg:col-span-9 bg-white flex flex-col justify-between">
+              {/* File List Table */}
+              <div className="flex-1 overflow-x-auto">
+                <table className="w-full text-left text-xs border-collapse font-sans">
+                  <thead>
+                    <tr className="bg-[#c0c0c0] border-b-2 border-[#808080] select-none text-[11px] text-black">
+                      <th className="p-1.5 border-r border-[#808080] font-bold">{t.explorer.colFilename}</th>
+                      <th className="p-1.5 border-r border-[#808080] font-bold hidden sm:table-cell">{t.explorer.colType}</th>
+                      <th className="p-1.5 border-r border-[#808080] font-bold hidden md:table-cell">{t.explorer.colStack}</th>
+                      <th className="p-1.5 font-bold text-center">{t.explorer.colAction}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {visibleProjects.map((proj) => {
+                      const isSelected = activeProject.id === proj.id;
+                      const globalIdx = projects.findIndex(p => p.id === proj.id);
+                      return (
+                        <tr
+                          key={proj.id}
+                          onClick={() => {
+                            soundEngine.playClick();
+                            setCurrentProjectIndex(globalIdx);
+                          }}
+                          className={`cursor-pointer transition-none select-none ${
+                            isSelected
+                              ? 'bg-[#000080] text-white font-semibold'
+                              : 'hover:bg-gray-100 text-black even:bg-gray-50'
+                          }`}
+                        >
+                          <td className="p-2 flex items-center gap-2 truncate">
+                            <span className="text-base">{proj.icon.split(' ')[0]}</span>
+                            <span className="font-bold">{proj.filename}</span>
+                          </td>
+                          <td className="p-2 text-[11px] hidden sm:table-cell font-mono">
+                            {proj.categoryLabel}
+                          </td>
+                          <td className="p-2 hidden md:table-cell">
+                            <div className="flex flex-wrap gap-1">
+                              {proj.tags.map(tag => (
+                                <span
+                                  key={tag}
+                                  className={`text-[9px] px-1 py-0.2 font-mono border ${
+                                    isSelected
+                                      ? 'bg-white text-black border-white'
+                                      : 'bg-[#dfdfdf] text-black border-[#808080]'
+                                  }`}
+                                >
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                          </td>
+                          <td className="p-2 text-center">
+                            <a
+                              href={proj.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                soundEngine.playClick();
+                              }}
+                              className={`inline-flex items-center gap-1 px-2.5 py-0.5 border text-[11px] font-bold no-underline ${
+                                isSelected
+                                  ? 'bg-white text-[#000080] border-white hover:bg-yellow-100'
+                                  : 'bg-[#c0c0c0] text-black border-t-white border-l-white border-b-black border-r-black hover:bg-[#dfdfdf]'
+                              }`}
+                            >
+                              <span>{t.explorer.viewRepo}</span>
+                            </a>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Live Preview Box for Selected Project (Enlarged Graphical Visualizer) */}
+              <div className="border-t-2 border-[#808080] bg-[#dfdfdf] p-4 sm:p-5 flex flex-col md:flex-row items-stretch gap-4 sm:gap-6 shadow-[inset_1px_1px_0px_#fff]">
+                {/* Visual Banner Preview - Large Graphic Window */}
+                <div
+                  className="w-full md:w-72 lg:w-80 min-h-[170px] sm:min-h-[190px] rounded border-2 border-black flex flex-col items-center justify-center text-center shadow-[4px_4px_0px_rgba(0,0,0,0.6)] p-4 shrink-0 transition-all relative overflow-hidden group"
+                  style={{ backgroundColor: activeProject.color }}
+                >
+                  {/* Subtle retro dot pattern */}
+                  <div
+                    className="absolute inset-0 opacity-20 pointer-events-none"
+                    style={{
+                      backgroundImage: 'radial-gradient(#fff 1.5px, transparent 1.5px)',
+                      backgroundSize: '14px 14px',
+                    }}
+                  />
+
+                  <div className="text-5xl sm:text-6xl md:text-7xl filter drop-shadow group-hover:scale-110 transition-transform z-10 mb-2">
+                    {activeProject.icon}
+                  </div>
+                  <div className="font-black text-base sm:text-lg uppercase text-black tracking-wider leading-none z-10">
+                    {activeProject.title}
+                  </div>
+                  <div className="mt-2.5 z-10 inline-block px-2.5 py-0.5 bg-white/95 border border-black text-[10px] font-mono font-bold text-[#000080] shadow-sm">
+                    {activeProject.categoryLabel.toUpperCase()}
+                  </div>
+                </div>
+
+                {/* Information Details Panel */}
+                <div className="flex-1 flex flex-col justify-between space-y-2 text-black select-text">
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#808080] pb-1.5">
+                      <h4 className="font-black text-base text-[#000080] uppercase tracking-tight">
+                        {activeProject.title} • <span className="font-mono text-xs text-gray-700">{activeProject.filename}</span>
+                      </h4>
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-[10px] font-mono bg-white px-2 py-0.5 border border-[#808080] font-bold">
+                          💾 {t.explorer.sizeLabel} {activeProject.size}
+                        </span>
+                        <span className="text-[10px] font-mono bg-blue-100 text-[#000080] px-2 py-0.5 border border-[#808080] font-bold">
+                          {t.explorer.activeLabel}
+                        </span>
+                      </div>
+                    </div>
+
+                    <p className="text-xs sm:text-sm text-gray-800 leading-relaxed font-sans">
+                      {activeProject.subtitle}
+                    </p>
+
+                    {/* Tags List */}
+                    <div className="pt-1">
+                      <div className="text-[10px] font-bold text-gray-600 uppercase font-mono mb-1">
+                        {t.explorer.techUsed}
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {activeProject.tags.map(t => (
+                          <span
+                            key={t}
+                            className="text-[11px] font-mono bg-white text-black px-2 py-0.5 border border-t-white border-l-white border-b-black border-r-black font-bold shadow-sm"
+                          >
+                            #{t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Actions Row */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-dashed border-gray-400">
+                    <div className="text-[11px] font-mono text-gray-600">
+                      ID: <span className="font-bold text-black">{activeProject.id}</span>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <a
+                        href={activeProject.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => soundEngine.playClick()}
+                        className="px-4 py-2 bg-[#000080] hover:bg-[#1084d0] text-white font-bold text-xs uppercase flex items-center gap-2 shadow-[2px_2px_0px_#000] no-underline cursor-pointer active:translate-x-0.5 active:translate-y-0.5"
+                      >
+                        <Win98Icon name="folder" size={14} />
+                        <span>{t.explorer.openProject}</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Explorer Status Bar */}
+          <div className="flex items-center justify-between px-2 py-0.5 bg-[#c0c0c0] border-t border-[#808080] text-[10px] text-gray-700 select-none">
+            <span>{t.explorer.statusCount(visibleProjects.length, projects.length)}</span>
+            <span className="font-mono font-bold text-[#000080]">C:\Projects\{activeProject.filename}</span>
+            <span>{t.explorer.statusReady}</span>
           </div>
         </section>
 
-        {/* ================= MIDDLE GRID: FEATURED PROJECTS & CERTIFICATIONS ================= */}
-        <section id="projects" className="grid grid-cols-1 lg:grid-cols-12 gap-1.5">
-          {/* Left (2/3 width) - FEATURED PROJECTS */}
-          <div className="lg:col-span-8 window bg-[#c0c0c0] p-1 flex flex-col justify-between space-y-1.5">
-            <div className="title-bar">
-              <div className="title-bar-text flex items-center gap-1.5">
-                <Win98Icon name="projects" size={13} />
-                <span>{t.landing.featuredProjects.sectionTitle}</span>
-              </div>
-              <div className="title-bar-controls flex items-center gap-1">
-                <button
-                  onClick={handlePrevProject}
-                  className="px-1 text-[10px] font-bold bg-[#c0c0c0] active:bg-[#dfdfdf]"
-                >
-                  &lt;
-                </button>
-                <button
-                  onClick={handleNextProject}
-                  className="px-1 text-[10px] font-bold bg-[#c0c0c0] active:bg-[#dfdfdf]"
-                >
-                  &gt;
-                </button>
-              </div>
+        {/* ================= EXPANDED SKILLS MATRIX (BELOW PROJECTS) ================= */}
+        <section id="skills" className="window bg-[#c0c0c0] p-1 flex flex-col space-y-1.5">
+          <div className="title-bar">
+            <div className="title-bar-text flex items-center gap-1.5">
+              <Win98Icon name="folder" size={13} />
+              <span>SKILLS_MATRIX.EXE - [ {t.skills} ]</span>
             </div>
-
-            {/* Sunken Preview Box */}
-            <div
-              className="border-2 border-[#808080] p-6 flex items-center justify-center shadow-[inset_1px_1px_0px_#000]"
-              style={{ backgroundColor: activeProject.color }}
-            >
-              <div className="bg-white border-2 border-black p-4 text-center shadow-md max-w-xs w-full">
-                <div className="text-3xl mb-1">{activeProject.icon}</div>
-                <div className="font-bold text-lg uppercase text-black">
-                  {activeProject.title}
-                </div>
-              </div>
-            </div>
-
-            {/* Project Details */}
-            <div className="bg-white p-3 border border-[#808080] space-y-2 select-text shadow-[inset_1px_1px_0px_#000]">
-              <div className="flex justify-between items-center border-b pb-1">
-                <h3 className="text-sm font-bold uppercase text-[#000080]">
-                  {activeProject.title}
-                </h3>
-                <span className="text-[10px] font-mono text-gray-600 bg-gray-100 px-1 border border-gray-300">
-                  {t.landing.featuredProjects.activeBadge}
-                </span>
-              </div>
-
-              <p className="text-xs text-gray-800">
-                {activeProject.subtitle}
-              </p>
-
-              {/* Tags */}
-              <div className="flex flex-wrap gap-1 pt-1">
-                {activeProject.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-1.5 py-0.5 bg-[#dfdfdf] border border-[#808080] text-[10px] font-mono font-bold"
-                  >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-
-              {/* View Details Button */}
-              <div className="pt-2 flex justify-between items-center">
-                <a
-                  href={activeProject.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => soundEngine.playClick()}
-                  className="inline-flex items-center gap-1 px-3 py-1 bg-[#c0c0c0] hover:bg-[#dfdfdf] text-black border border-t-white border-l-white border-b-black border-r-black active:border-t-black active:border-l-black active:border-b-white active:border-r-white text-xs font-bold"
-                >
-                  <span>{t.landing.featuredProjects.viewDetails}</span>
-                  <span>→</span>
-                </a>
-
-                {/* Carousel Dots */}
-                <div className="flex items-center gap-1.5">
-                  {projects.map((_, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => {
-                        soundEngine.playClick();
-                        setCurrentProjectIndex(idx);
-                      }}
-                      className={`w-2.5 h-2.5 border border-black ${currentProjectIndex === idx ? 'bg-[#000080]' : 'bg-white'
-                        }`}
-                    />
-                  ))}
-                </div>
-              </div>
+            <div className="title-bar-controls">
+              <button aria-label="Minimize" />
+              <button aria-label="Maximize" />
             </div>
           </div>
 
-          {/* Right (1/3 width) - CERTIFICATIONS (Windows 98 Card) */}
-          <div
-            id="certifications"
-            className="lg:col-span-4 window bg-[#c0c0c0] p-1 flex flex-col justify-between space-y-1.5"
-          >
-            <div className="title-bar">
-              <div className="title-bar-text flex items-center gap-1.5">
-                <Win98Icon name="doc" size={13} />
-                <span>{t.landing.certifications.sectionTitle}</span>
+          <div className="bg-white p-3 border border-[#808080] shadow-[inset_1px_1px_0px_#000] grid grid-cols-1 md:grid-cols-3 gap-2 select-text">
+            {/* Category 1: Frontend */}
+            <div className="bg-[#dfdfdf] border border-t-white border-l-white border-b-[#808080] border-r-[#808080] p-2.5 flex flex-col justify-between space-y-2">
+              <div className="flex items-center justify-between border-b border-[#808080] pb-1 font-bold text-xs text-[#000080]">
+                <div className="flex items-center gap-1.5">
+                  <Win98Icon name="about" size={15} />
+                  <span>FRONTEND</span>
+                </div>
+                <span className="text-[10px] font-mono text-gray-600 bg-white px-1 border border-gray-400">UI / SPA</span>
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                {[
+                  { name: 'React', icon: 'about' },
+                  { name: 'TypeScript', icon: 'doc' },
+                  { name: 'JavaScript', icon: 'doc' },
+                  { name: 'Tailwind CSS', icon: 'paint' },
+                  { name: 'HTML5 / CSS3', icon: 'about' },
+                  { name: 'Next.js', icon: 'explorer' },
+                ].map((s, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-center gap-1 px-1.5 py-1 bg-white border border-t-[#808080] border-l-[#808080] border-b-white border-r-white text-[11px] font-mono font-bold hover:bg-[#f0f9ff]"
+                  >
+                    <Win98Icon name={s.icon} size={14} />
+                    <span className="truncate">{s.name}</span>
+                  </div>
+                ))}
               </div>
             </div>
 
-            {/* 3 Stacked Sunken Cards */}
-            <div className="bg-white p-2 border border-[#808080] space-y-2 flex-1 shadow-[inset_1px_1px_0px_#000]">
-              {t.landing.certifications.items.map((cert, i) => (
-                <div
-                  key={i}
-                  className="bg-[#dfdfdf] border border-t-white border-l-white border-b-[#808080] border-r-[#808080] p-2.5 hover:bg-white transition-colors"
-                >
-                  <div className="font-bold text-xs text-[#000080] uppercase">{cert.title}</div>
-                  <div className="text-[11px] text-gray-700 font-mono mt-0.5">{cert.desc}</div>
+            {/* Category 2: Backend & Database */}
+            <div className="bg-[#dfdfdf] border border-t-white border-l-white border-b-[#808080] border-r-[#808080] p-2.5 flex flex-col justify-between space-y-2">
+              <div className="flex items-center justify-between border-b border-[#808080] pb-1 font-bold text-xs text-[#000080]">
+                <div className="flex items-center gap-1.5">
+                  <Win98Icon name="restart" size={15} />
+                  <span>BACKEND & DB</span>
                 </div>
-              ))}
+                <span className="text-[10px] font-mono text-gray-600 bg-white px-1 border border-gray-400">SERVER</span>
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                {[
+                  { name: 'Node.js', icon: 'restart' },
+                  { name: 'PostgreSQL', icon: 'explorer' },
+                  { name: 'Express', icon: 'restart' },
+                  { name: 'REST APIs', icon: 'explorer' },
+                  { name: 'SQL', icon: 'folder' },
+                  { name: 'Authentication', icon: 'contact' },
+                ].map((s, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-center gap-1 px-1.5 py-1 bg-white border border-t-[#808080] border-l-[#808080] border-b-white border-r-white text-[11px] font-mono font-bold hover:bg-[#f0f9ff]"
+                  >
+                    <Win98Icon name={s.icon} size={14} />
+                    <span className="truncate">{s.name}</span>
+                  </div>
+                ))}
+              </div>
             </div>
 
-            {/* Bottom Button */}
-            <button
-              onClick={switchToOS}
-              className="w-full py-1.5 bg-[#c0c0c0] hover:bg-[#dfdfdf] text-black border border-t-white border-l-white border-b-black border-r-black active:border-t-black active:border-l-black active:border-b-white active:border-r-white text-xs font-bold uppercase text-center flex items-center justify-center gap-1 cursor-pointer"
-            >
-              <span>{t.landing.certifications.viewAll}</span>
-              <span>→</span>
-            </button>
+            {/* Category 3: Tools & Design */}
+            <div className="bg-[#dfdfdf] border border-t-white border-l-white border-b-[#808080] border-r-[#808080] p-2.5 flex flex-col justify-between space-y-2">
+              <div className="flex items-center justify-between border-b border-[#808080] pb-1 font-bold text-xs text-[#000080]">
+                <div className="flex items-center gap-1.5">
+                  <Win98Icon name="paint" size={15} />
+                  <span>DEV TOOLS</span>
+                </div>
+                <span className="text-[10px] font-mono text-gray-600 bg-white px-1 border border-gray-400">WORKFLOW</span>
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                {[
+                  { name: 'Git & GitHub', icon: 'folder' },
+                  { name: 'Figma (UI/UX)', icon: 'paint' },
+                  { name: 'Vite / Tooling', icon: 'settings' },
+                  { name: 'VS Code', icon: 'doc' },
+                  { name: 'Docker / CI', icon: 'restart' },
+                  { name: 'Photoshop', icon: 'paint' },
+                ].map((s, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-center gap-1 px-1.5 py-1 bg-white border border-t-[#808080] border-l-[#808080] border-b-white border-r-white text-[11px] font-mono font-bold hover:bg-[#f0f9ff]"
+                  >
+                    <Win98Icon name={s.icon} size={14} />
+                    <span className="truncate">{s.name}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
@@ -443,13 +715,13 @@ export const LandingPage: React.FC = () => {
             <div className="title-bar">
               <div className="title-bar-text flex items-center gap-1.5">
                 <Win98Icon name="folder" size={13} />
-                <span>{t.landing.experience.sectionTitle}</span>
+                <span>CAREER_HISTORY.LOG</span>
               </div>
             </div>
 
             <div className="bg-white p-4 border border-[#808080] flex-1 shadow-[inset_1px_1px_0px_#000] select-text">
               <div className="space-y-4 relative border-l-2 border-[#808080] ml-2 pl-3">
-                {t.landing.experience.experiences.map((exp, idx) => (
+                {t.experienceList.map((exp, idx) => (
                   <div key={idx} className="relative">
                     {/* Timeline Bullet */}
                     <div className="absolute -left-[19px] top-1 w-2.5 h-2.5 bg-[#000080] border border-white" />
@@ -463,19 +735,22 @@ export const LandingPage: React.FC = () => {
                       </span>
                     </div>
                     <p className="text-xs text-gray-700 leading-tight mt-1">
-                      {exp.description[0]}
+                      {exp.desc}
                     </p>
                   </div>
                 ))}
               </div>
 
               <div className="pt-3 mt-3 border-t border-dashed border-gray-300">
-                <button
-                  onClick={handleCopyEmail}
-                  className="px-3 py-1 bg-[#c0c0c0] hover:bg-[#dfdfdf] text-black border border-t-white border-l-white border-b-black border-r-black active:border-t-black active:border-l-black active:border-b-white active:border-r-white text-xs font-bold uppercase cursor-pointer"
+                <a
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=dennisaroldo1@gmail.com&su=Solicitud%20de%20CV%20-%20Dennis%20Fuentes%20FullStack"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => soundEngine.playDing()}
+                  className="inline-block px-3 py-1 bg-[#c0c0c0] hover:bg-[#dfdfdf] text-black border border-t-white border-l-white border-b-black border-r-black active:border-t-black active:border-l-black active:border-b-white active:border-r-white text-xs font-bold uppercase cursor-pointer no-underline"
                 >
-                  {t.landing.experience.viewFullResume}
-                </button>
+                  {t.viewFullResume} →
+                </a>
               </div>
             </div>
           </div>
@@ -488,38 +763,31 @@ export const LandingPage: React.FC = () => {
             <div className="title-bar">
               <div className="title-bar-text flex items-center gap-1.5">
                 <Win98Icon name="contact" size={13} />
-                <span>{t.landing.contactSection.sectionTitle}</span>
+                <span>CONTACT_DAEMON.EXE</span>
               </div>
             </div>
 
             <div className="bg-[#000080] p-4 text-white border border-[#808080] flex-1 flex flex-col justify-between space-y-4 shadow-[inset_1px_1px_0px_#000] relative overflow-hidden">
               <div className="space-y-2">
                 <h2 className="text-xl font-bold uppercase text-white tracking-tight leading-tight whitespace-pre-line">
-                  {t.landing.contactSection.headline}
+                  {t.letsBuild}
                 </h2>
                 <p className="text-xs text-gray-200">
-                  {t.landing.contactSection.subtitle}
+                  {t.availableFor}
                 </p>
               </div>
 
-              <div className="space-y-2 pt-2">
-                <button
-                  onClick={handleCopyEmail}
-                  className="w-full py-2 bg-[#c0c0c0] hover:bg-white text-black border border-t-white border-l-white border-b-black border-r-black active:border-t-black active:border-l-black active:border-b-white active:border-r-white text-xs font-bold uppercase cursor-pointer shadow-sm"
+              <div className="pt-2">
+                <a
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=dennisaroldo1@gmail.com&su=Contacto%20-%20Dennis%20Fuentes%20FullStack"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => soundEngine.playDing()}
+                  className="w-full py-2 bg-[#c0c0c0] hover:bg-white text-black border border-t-white border-l-white border-b-black border-r-black active:border-t-black active:border-l-black active:border-b-white active:border-r-white text-xs font-bold uppercase cursor-pointer shadow-sm flex items-center justify-center gap-1.5 no-underline"
                 >
-                  {t.landing.contactSection.ctaButton}
-                </button>
-
-                {copied && (
-                  <div className="p-1 bg-[#ffffcc] border border-[#808080] text-[11px] font-bold text-green-900 text-center">
-                    {t.common.copied}
-                  </div>
-                )}
-              </div>
-
-              {/* Clippy Icon in Corner */}
-              <div className="absolute -bottom-2 -right-2 text-4xl opacity-70 pointer-events-none">
-                📎
+                  <Win98Icon name="contact" size={14} />
+                  <span>{t.getInTouch}</span>
+                </a>
               </div>
             </div>
           </div>
@@ -529,11 +797,11 @@ export const LandingPage: React.FC = () => {
         <footer className="status-bar text-[11px] text-gray-800 select-none">
           <div className="status-bar-field flex items-center gap-1">
             <Win98Icon name="about" size={12} />
-            <span>{t.common.ready}</span>
+            <span>{t.statusReady}</span>
           </div>
 
           <div className="status-bar-field flex items-center justify-center">
-            <span>© 2026 Dennis Fuentes. {t.common.allRightsReserved}</span>
+            <span>© 2026 Dennis Fuentes. All rights reserved.</span>
           </div>
 
           <div className="status-bar-field flex items-center justify-end gap-2">
@@ -541,12 +809,86 @@ export const LandingPage: React.FC = () => {
               onClick={switchToOS}
               className="text-[#000080] font-bold underline hover:text-blue-800 cursor-pointer"
             >
-              {t.common.openOsMode}
+              {t.switchToOS}
             </button>
           </div>
         </footer>
 
       </div>
+
+      {/* ================= PERSISTENT FLOATING CLIPPY ASSISTANT ================= */}
+      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[9999] flex flex-col items-end pointer-events-auto select-none">
+        {/* Retro Speech Balloon */}
+        {clippyOpen && (
+          <div className="mb-2 w-64 sm:w-72 bg-[#ffffcc] text-black border-2 border-black rounded p-2.5 shadow-[4px_4px_12px_rgba(0,0,0,0.5)] text-xs animate-fadeIn relative select-text">
+            {/* Speech Balloon Tail pointing to Clippy */}
+            <div className="absolute -bottom-2 right-8 w-3 h-3 bg-[#ffffcc] border-r-2 border-b-2 border-black transform rotate-45" />
+
+            {/* Balloon Header */}
+            <div className="flex items-center justify-between gap-1 pb-1 mb-1.5 border-b border-[#808080]">
+              <div className="flex items-center gap-1 font-bold text-[11px] text-[#000080]">
+                <span>📎</span>
+                <span>Clippy Assistant</span>
+              </div>
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setClippyOpen(false);
+                }}
+                className="text-[10px] font-bold px-1.5 py-0 bg-[#dfdfdf] hover:bg-white border border-t-white border-l-white border-b-black border-r-black cursor-pointer"
+                title="Minimizar Clippy"
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* Tip / Message Body */}
+            <p className="text-[11px] font-sans leading-relaxed text-gray-900 mb-2">
+              "{clippyMessages[clippyMsgIndex % clippyMessages.length]}"
+            </p>
+
+            {/* Balloon Action Buttons */}
+            <div className="flex items-center justify-between gap-1 pt-1 border-t border-dashed border-gray-400 text-[10px]">
+              <button
+                onClick={() => {
+                  soundEngine.playClick();
+                  switchToOS();
+                }}
+                className="px-2 py-0.5 bg-[#000080] text-white hover:bg-[#1084d0] font-bold cursor-pointer shadow-sm"
+              >
+                🪟 Modo OS ↗
+              </button>
+              <button
+                onClick={handleNextClippyTip}
+                className="px-2 py-0.5 bg-[#dfdfdf] hover:bg-white border border-t-white border-l-white border-b-black border-r-black active:border-t-black active:border-l-black active:border-b-white active:border-r-white font-bold cursor-pointer"
+              >
+                {t.clippy.nextTip} →
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Floating Clippy Button Trigger */}
+        <div
+          onClick={handleToggleClippy}
+          className="flex items-center gap-1.5 px-2.5 py-1.5 bg-[#c0c0c0] border-2 border-t-white border-l-white border-b-black border-r-black shadow-[3px_3px_8px_rgba(0,0,0,0.5)] cursor-pointer hover:bg-white active:scale-95 transition-all group"
+          title={clippyOpen ? 'Minimizar Clippy' : 'Hablar con Clippy'}
+        >
+          <span className="text-2xl filter drop-shadow group-hover:scale-125 transition-transform animate-bounce">
+            📎
+          </span>
+          <div className="flex flex-col text-left">
+            <span className="text-[11px] font-bold font-sans text-black leading-none">
+              Clippy
+            </span>
+            <span className="text-[9px] font-mono text-gray-600 leading-none">
+              {clippyOpen ? 'Activo' : '¿Ayuda?'}
+            </span>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
+
+export default LandingPage;

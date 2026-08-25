@@ -1,104 +1,169 @@
 export type Language = 'es' | 'en';
 
-export interface ProjectItem {
+export interface ExperienceItem {
+  id: string;
   title: string;
+  company: string;
+  period: string;
+  category: string;
+  description: string[];
+  tags: string[];
+  link?: string;
+}
+
+export interface ProjectItem {
+  id: string;
+  filename: string;
+  title: string;
+  category: 'Web' | 'Fullstack' | 'Design';
+  categoryLabel: string;
   subtitle: string;
   tags: string[];
+  size: string;
   color: string;
   icon: string;
   link: string;
 }
 
-export interface ExperienceItem {
-  id: string;
-  title: string;
-  category: 'Web' | 'Design' | 'Fullstack' | 'Mobile';
-  period: string;
-  company: string;
-  description: string[];
-  tags: string[];
-  link?: string;
-  github?: string;
-}
-
-export interface CertificationItem {
-  title: string;
-  desc: string;
-}
-
 export interface Translations {
+  // Top-level Landing Page properties
+  softwareDeveloper: string;
+  heyImDennis: string;
+  bio: string;
+  viewWork: string;
+  downloadResume: string;
+  connectWithMe: string;
+  skills: string;
+  skillsSubtitle: string;
+  featuredProjects: string;
+  viewDetails: string;
+  experience: string;
+  viewFullResume: string;
+  letsBuild: string;
+  availableFor: string;
+  getInTouch: string;
+  copiedEmail: string;
+  switchToOS: string;
+  switchToLanding: string;
+  activeProject: string;
+  availableBadge: string;
+  statusReady: string;
+  codeSnippet: {
+    code: string;
+    builds: string;
+    deploy: string;
+    passion: string;
+  };
+  experienceList: Array<{ title: string; company: string; period: string; desc: string }>;
+  projectsList: ProjectItem[];
+
+  explorer: {
+    title: string;
+    menu: {
+      file: string;
+      edit: string;
+      view: string;
+      tools: string;
+      help: string;
+    };
+    address: string;
+    foldersTitle: string;
+    treeView: string;
+    desktop: string;
+    projectsRoot: string;
+    allFolders: string;
+    webFolder: string;
+    fullstackFolder: string;
+    designFolder: string;
+    dirLabel: string;
+    capacityLabel: string;
+    colFilename: string;
+    colType: string;
+    colStack: string;
+    colAction: string;
+    viewRepo: string;
+    openProject: string;
+    sizeLabel: string;
+    activeLabel: string;
+    techUsed: string;
+    statusCount: (visible: number, total: number) => string;
+    statusReady: string;
+  };
+
+  // Common UI
   common: {
-    ready: string;
-    loading: string;
-    copied: string;
-    copyEmail: string;
-    contact: string;
-    getInTouch: string;
-    soundActive: string;
-    soundMuted: string;
+    viewLandingMode: string;
+    viewOSMode: string;
+    mute: string;
+    unmute: string;
     close: string;
     minimize: string;
     maximize: string;
-    openOsMode: string;
-    viewLandingMode: string;
+    restore: string;
     address: string;
-    allRightsReserved: string;
-    statusReady: string;
-    internetZone: string;
-    explorerMode: string;
-    itemsLoaded: (count: number) => string;
   };
+
+  // Landing structure object for apps
   landing: {
-    pageTitle: string;
-    brandBadge: string;
-    nav: {
-      skills: string;
-      projects: string;
-      experience: string;
-      certifications: string;
-    };
-    hero: {
-      tag: string;
-      role1: string;
-      role2: string;
-      bio: string;
-      viewWork: string;
-      downloadResume: string;
-      connectWithMe: string;
-      paintTitle: string;
-      codeSnippet: {
-        code: string;
-        builds: string;
-        deploy: string;
-        passion: string;
-      };
-    };
-    skills: {
-      sectionTitle: string;
-    };
-    featuredProjects: {
-      sectionTitle: string;
-      activeBadge: string;
-      viewDetails: string;
-      projects: ProjectItem[];
-    };
-    certifications: {
-      sectionTitle: string;
-      items: CertificationItem[];
-      viewAll: string;
-    };
     experience: {
-      sectionTitle: string;
-      viewFullResume: string;
       experiences: ExperienceItem[];
     };
-    contactSection: {
-      sectionTitle: string;
-      headline: string;
-      subtitle: string;
-      ctaButton: string;
-    };
   };
+
+  // Apps inside Windows 98
+  aboutApp: {
+    traits: string[];
+    toolbar: {
+      folder: string;
+      home: string;
+      back: string;
+      forward: string;
+      refresh: string;
+    };
+    formationTitle: string;
+    formationItems: string[];
+    quote: string;
+    skillsTitle: string;
+    status: string;
+    internetZone: string;
+  };
+
+  projectsApp: {
+    categories: {
+      all: string;
+      web: string;
+      design: string;
+      fullstack: string;
+    };
+    toolbar: {
+      folder: string;
+      home: string;
+      back: string;
+      forward: string;
+      copy: string;
+    };
+    viewProject: string;
+    itemsCount: (n: number) => string;
+    mode: string;
+  };
+
+  contactApp: {
+    emailSubject: string;
+    languagesSpoken: string;
+    copiedAlert: string;
+    copyButton: string;
+    sendButton: string;
+  };
+
+  clippy: {
+    landingMessages: string[];
+    osMessages: string[];
+    messages: string[];
+    clickMe: string;
+    nextTip: string;
+    contactBtn: string;
+  };
+
   os: {
     startMenu: {
       banner: string;
@@ -124,256 +189,269 @@ export interface Translations {
       contact: string;
       clippy: string;
     };
-    systemTray: {
-      langTooltip: string;
-      clockFallback: string;
-    };
-  };
-  aboutApp: {
-    traits: string[];
-    toolbar: {
-      folder: string;
-      home: string;
-      back: string;
-      forward: string;
-      refresh: string;
-    };
-    formationTitle: string;
-    formationItems: string[];
-    quote: string;
-    skillsTitle: string;
-    status: string;
-    internetZone: string;
-  };
-  projectsApp: {
-    categories: {
-      all: string;
-      web: string;
-      design: string;
-      fullstack: string;
-    };
-    toolbar: {
-      folder: string;
-      home: string;
-      back: string;
-      forward: string;
-      copy: string;
-    };
-    viewProject: string;
-    itemsCount: (count: number) => string;
-    mode: string;
-  };
-  contactApp: {
-    languagesSpoken: string;
-    copiedAlert: string;
-    copyButton: string;
-    sendButton: string;
-    emailSubject: string;
-  };
-  clippy: {
-    messages: string[];
-    nextTip: string;
-    contactBtn: string;
-    clickMe: string;
   };
 }
 
-export const translations: Record<Language, Translations> = {
+export const TRANSLATIONS: Record<Language, Translations> = {
   es: {
+    softwareDeveloper: 'FULLSTACK DEVELOPER',
+    heyImDennis: '★ HEY, SOY DENNIS',
+    bio: 'Desarrollo aplicaciones web escalables y convierto ideas en productos de alto impacto con código limpio, modular y eficiente.',
+    viewWork: 'VER PROYECTOS',
+    downloadResume: 'VER CV',
+    connectWithMe: 'CONECTA CONMIGO :',
+    skills: 'HABILIDADES',
+    skillsSubtitle: 'Tecnologías y herramientas',
+    featuredProjects: 'PROYECTOS DESTACADOS',
+    viewDetails: 'VER DETALLES',
+    experience: 'EXPERIENCIA',
+    viewFullResume: 'VER CV COMPLETO',
+    letsBuild: 'CONSTRUYAMOS ALGO INCREÍBLE JUNTOS.',
+    availableFor: 'Disponible para proyectos freelance y puestos a tiempo completo o híbridos.',
+    getInTouch: 'CONTACTAR →',
+    copiedEmail: '✓ ¡Email copiado al portapapeles!',
+    switchToOS: '[ MODO ESCRITORIO OS ↗ ]',
+    switchToLanding: 'VOLVER A LANDING',
+    activeProject: 'PROYECTO ACTIVO',
+    availableBadge: '● Disponible para contratar',
+    statusReady: 'Listo • 100% Windows 98',
+    codeSnippet: {
+      code: 'TypeScript',
+      builds: 'React/CSS',
+      deploy: 'Vercel',
+      passion: 'Resolver problemas',
+    },
+    experienceList: [
+      {
+        title: 'Desarrollador Frontend Junior',
+        company: 'TECHNOVA SOLUTIONS',
+        period: '2024 - PRESENTE',
+        desc: 'Desarrollo de interfaces de usuario interactivas y componentes reutilizables con React, TypeScript y Tailwind CSS.',
+      },
+      {
+        title: 'Desarrollador Web Junior & UI/UX',
+        company: 'CREATIVE STUDIO',
+        period: '2023 - 2024',
+        desc: 'Construcción y maquetación de sitios web adaptativos, optimización de diseño UI en Figma y control de versiones con Git.',
+      },
+      {
+        title: 'Desarrollador FullStack Junior',
+        company: 'PROYECTOS INDEPENDIENTES',
+        period: '2023 - 2024',
+        desc: 'Desarrollo de aplicaciones web completas (Frontend y Backend) con Node.js, Express, PostgreSQL y consumo de APIs REST.',
+      },
+    ],
+    projectsList: [
+      {
+        id: 'proj-1',
+        filename: 'Weatherly.exe',
+        title: 'WEATHERLY',
+        category: 'Web',
+        categoryLabel: 'Aplicación Web',
+        subtitle: 'Dashboard meteorológico en tiempo real con geolocalización, pronósticos por hora y gráficos interactivos.',
+        tags: ['React', 'TypeScript', 'WeatherAPI', 'Tailwind'],
+        size: '2.4 MB',
+        color: '#008080',
+        icon: '🌤️ 24°C',
+        link: 'https://github.com/xDennisf',
+      },
+      {
+        id: 'proj-2',
+        filename: 'Retro_OS98.exe',
+        title: 'RETRO OS 98',
+        category: 'Fullstack',
+        categoryLabel: 'Sistema Operativo Web',
+        subtitle: 'Entorno de escritorio interactivo simulando Windows 98 con audio sintetizado, ventanas arrastrables y apps.',
+        tags: ['React', 'TypeScript', 'Web Audio', '98.css'],
+        size: '4.8 MB',
+        color: '#000080',
+        icon: '💻 Win98',
+        link: 'https://github.com/xDennisf',
+      },
+      {
+        id: 'proj-3',
+        filename: 'Design_System.dll',
+        title: 'DESIGN SYSTEM PRO',
+        category: 'Design',
+        categoryLabel: 'Librería UI/UX',
+        subtitle: 'Biblioteca de componentes accesibles y tokens de diseño optimizados para plataformas SaaS de alto tráfico.',
+        tags: ['Storybook', 'Figma', 'TypeScript', 'CSS'],
+        size: '1.8 MB',
+        color: '#800080',
+        icon: '🎨 UI/UX',
+        link: 'https://github.com/xDennisf',
+      },
+      {
+        id: 'proj-4',
+        filename: 'Crypto_Dashboard.exe',
+        title: 'CRYPTO MATRIX',
+        category: 'Web',
+        categoryLabel: 'Aplicación Web',
+        subtitle: 'Monitor financiero en tiempo real para criptomonedas y mercados globales con WebSockets y gráficos TradingView.',
+        tags: ['Next.js', 'WebSockets', 'ChartJS', 'Tailwind'],
+        size: '3.1 MB',
+        color: '#1e3a8a',
+        icon: '📈 BTC/USD',
+        link: 'https://github.com/xDennisf',
+      },
+      {
+        id: 'proj-5',
+        filename: 'DevKanban_Pro.exe',
+        title: 'DEV KANBAN PRO',
+        category: 'Fullstack',
+        categoryLabel: 'Gestión Ágil & Scrum',
+        subtitle: 'Plataforma colaborativa de gestión de tareas y sprints en tiempo real con autenticación y drag-and-drop.',
+        tags: ['React', 'Node.js', 'PostgreSQL', 'Prisma'],
+        size: '5.2 MB',
+        color: '#0f766e',
+        icon: '📋 Kanban',
+        link: 'https://github.com/xDennisf',
+      },
+      {
+        id: 'proj-6',
+        filename: 'Pixel_Editor_98.exe',
+        title: 'PIXEL STUDIO 98',
+        category: 'Design',
+        categoryLabel: 'Herramienta de Diseño',
+        subtitle: 'Editor web de sprites y arte pixelado con exportación a PNG, paletas retro de 16 colores y capas.',
+        tags: ['HTML5 Canvas', 'TypeScript', 'PixelArt'],
+        size: '1.5 MB',
+        color: '#854d0e',
+        icon: '🖌️ 8-Bit',
+        link: 'https://github.com/xDennisf',
+      },
+      {
+        id: 'proj-7',
+        filename: 'Cloud_Store_API.sys',
+        title: 'ECOMMERCE ENGINE',
+        category: 'Fullstack',
+        categoryLabel: 'API Microservicios',
+        subtitle: 'Backend de comercio electrónico de alta concurrencia con Stripe Connect, caching Redis y GraphQL.',
+        tags: ['Node.js', 'GraphQL', 'Redis', 'Docker'],
+        size: '6.4 MB',
+        color: '#374151',
+        icon: '🛒 API v2',
+        link: 'https://github.com/xDennisf',
+      },
+      {
+        id: 'proj-8',
+        filename: 'Fitness_Tracker.app',
+        title: 'FIT TRACKER PWA',
+        category: 'Web',
+        categoryLabel: 'Aplicación Web Progresiva',
+        subtitle: 'PWA para registro de entrenamientos y nutrición con soporte offline completo y sincronización en segundo plano.',
+        tags: ['PWA', 'IndexedDB', 'React', 'Workbox'],
+        size: '2.8 MB',
+        color: '#047857',
+        icon: '🏃 FitSync',
+        link: 'https://github.com/xDennisf',
+      },
+    ],
+    explorer: {
+      title: 'Exploring - C:\\Projects',
+      menu: {
+        file: 'Archivo',
+        edit: 'Edición',
+        view: 'Ver',
+        tools: 'Herramientas',
+        help: 'Ayuda',
+      },
+      address: 'Dirección:',
+      foldersTitle: 'Carpetas',
+      treeView: 'Tree View',
+      desktop: 'Escritorio',
+      projectsRoot: 'Proyectos (C:)',
+      allFolders: 'Todos (*.*)',
+      webFolder: 'Aplicaciones Web',
+      fullstackFolder: 'Sistemas FullStack',
+      designFolder: 'Diseño & UI/UX',
+      dirLabel: '📁 Directorio: C:\\Projects',
+      capacityLabel: '💾 Capacidad: Ilimitada',
+      colFilename: 'Nombre del Archivo',
+      colType: 'Tipo / Categoría',
+      colStack: 'Stack Tecnológico',
+      colAction: 'Acción',
+      viewRepo: 'Ver Repo ↗',
+      openProject: 'ABRIR PROYECTO ↗',
+      sizeLabel: 'Tamaño:',
+      activeLabel: '✓ Activo',
+      techUsed: 'Tecnologías Utilizadas:',
+      statusCount: (visible: number, total: number) => `${visible} objeto(s) (${total} en total)`,
+      statusReady: '100% Windows 98 Explorer',
+    },
     common: {
-      ready: 'Listo • 100% Windows 98',
-      loading: 'Cargando...',
-      copied: '✓ ¡Email copiado al portapapeles!',
-      copyEmail: 'Copiar Email',
-      contact: 'Contactar',
-      getInTouch: 'CONTACTAR →',
-      soundActive: 'Sonido activo (clic para silenciar)',
-      soundMuted: 'Sonido silenciado (clic para activar)',
+      viewLandingMode: 'Vista Landing (One-Page)',
+      viewOSMode: 'Modo Windows 98 (OS)',
+      mute: 'Silenciar',
+      unmute: 'Activar sonido',
       close: 'Cerrar',
       minimize: 'Minimizar',
       maximize: 'Maximizar',
-      openOsMode: '[ MODO ESCRITORIO OS ↗ ]',
-      viewLandingMode: 'Vista Landing (One-Page)',
+      restore: 'Restaurar',
       address: 'Dirección:',
-      allRightsReserved: 'Todos los derechos reservados.',
-      statusReady: 'Estado: Listo',
-      internetZone: 'Zona de Internet',
-      explorerMode: 'Modo Explorador',
-      itemsLoaded: (count: number) => `${count} elemento(s) cargados`,
     },
     landing: {
-      pageTitle: 'Dennis Fuentes - Portfolio',
-      brandBadge: 'DENNIS_DEV.EXE',
-      nav: {
-        skills: 'Habilidades',
-        projects: 'Proyectos',
-        experience: 'Experiencia',
-        certifications: 'Certificaciones',
-      },
-      hero: {
-        tag: "★ HOLA, SOY DENNIS",
-        role1: 'FULLSTACK',
-        role2: 'DEVELOPER',
-        bio: 'Desarrollo aplicaciones web modernas, escalables e interactivas, convirtiendo ideas en productos de alto impacto con código limpio y eficiente.',
-        viewWork: 'VER MI TRABAJO',
-        downloadResume: 'DESCARGAR CV',
-        connectWithMe: 'CONÉCTATE CONMIGO :',
-        paintTitle: 'MS Paint - Retrato.bmp',
-        codeSnippet: {
-          code: "'TypeScript'",
-          builds: "'React & 98.css'",
-          deploy: "'Vercel'",
-          passion: "'Resolver problemas'",
-        },
-      },
-      skills: {
-        sectionTitle: 'HABILIDADES →',
-      },
-      featuredProjects: {
-        sectionTitle: 'PROYECTOS_DESTACADOS.EXE',
-        activeBadge: 'PROYECTO ACTIVO',
-        viewDetails: 'VER DETALLES',
-        projects: [
-          {
-            title: 'WEATHERLY',
-            subtitle: 'Aplicación del clima en tiempo real con gráficos dinámicos, pronósticos extendidos y diseño limpio.',
-            tags: ['React', 'TypeScript', 'API', 'Tailwind'],
-            color: '#008080',
-            icon: '🌤️ 24°C',
-            link: 'https://github.com',
-          },
-          {
-            title: 'RETRO OS 98',
-            subtitle: 'Escritorio interactivo de Windows 98 en la web con ventanas arrastrables, apps funcionales y audio retro.',
-            tags: ['React', 'TypeScript', 'Web Audio', '98.css'],
-            color: '#000080',
-            icon: '💻 Win98',
-            link: 'https://github.com',
-          },
-          {
-            title: 'DESIGN SYSTEM PRO',
-            subtitle: 'Biblioteca de componentes UI accesibles y tokens de diseño para productos SaaS escalables.',
-            tags: ['Storybook', 'Figma', 'TypeScript', 'CSS'],
-            color: '#800080',
-            icon: '🎨 UI/UX',
-            link: 'https://github.com',
-          },
-        ],
-      },
-      certifications: {
-        sectionTitle: 'CERTIFICACIONES.DLL',
-        items: [
-          { title: 'Bachelor New Media Design', desc: 'Jönköping Univ. (Suecia)' },
-          { title: 'BTS SIO Software Eng.', desc: 'Desarrollo & Nuevas Tecnologías' },
-          { title: 'React & TypeScript Pro', desc: 'Arquitectura Frontend Escalable' },
-        ],
-        viewAll: 'VER TODAS LAS CERTIFICACIONES',
-      },
       experience: {
-        sectionTitle: 'HISTORIAL_CARRERA.LOG',
-        viewFullResume: 'VER CV COMPLETO →',
         experiences: [
           {
             id: 'exp-1',
-            title: 'Desarrollador Frontend & UI/UX',
-            category: 'Web',
+            title: 'Desarrollador Frontend Junior',
+            company: 'TechNova Solutions',
             period: '2024 - Presente',
-            company: 'Tech Studio / Freelance',
+            category: 'Web',
             description: [
-              'Desarrollo de aplicaciones web SPA interactivas con React, TypeScript y Tailwind.',
-              'Diseño de sistemas de diseño atómicos y arquitecturas frontend escalables.',
-              'Optimización de rendimiento Lighthouse 95+ y experiencia de usuario inmersiva.',
+              'Desarrollo de aplicaciones SPA modernas y componentes modulares con React y TypeScript.',
+              'Integración fluida de APIs RESTful y optimización de experiencia de usuario en dispositivos móviles.',
             ],
-            tags: ['React', 'TypeScript', 'Tailwind', 'Next.js', 'Figma'],
-            link: 'https://github.com',
-            github: 'https://github.com',
+            tags: ['React', 'TypeScript', 'Tailwind CSS', 'Next.js'],
+            link: 'https://github.com/xDennisf',
           },
           {
             id: 'exp-2',
-            title: 'Diseñador Web & Desarrollador UI',
+            title: 'Desarrollador Web Junior & UI/UX',
+            company: 'Creative Studio',
+            period: '2023 - 2024',
             category: 'Design',
-            period: '2022 - 2024',
-            company: 'Agencia Digital Creativa',
             description: [
-              'Creación de sitios web interactivos, prototipos y maquetación UI/UX.',
-              'Diseño de identidad de marca, material gráfico publicitario y newsletters.',
-              'Gestión de contenidos y posicionamiento web SEO.',
+              'Maquetación de sitios web interactivos y diseño de interfaces accesibles en Figma.',
+              'Implementación de animaciones e interacciones frontend limpias y eficientes.',
             ],
-            tags: ['UI/UX', 'Photoshop', 'Illustrator', 'CSS3', 'WordPress'],
-            link: 'https://github.com',
-            github: 'https://github.com',
+            tags: ['UI/UX', 'Figma', 'CSS3', 'JavaScript'],
+            link: 'https://github.com/xDennisf',
           },
           {
             id: 'exp-3',
-            title: 'Desarrollador Full Stack & Proyectos Personales',
+            title: 'Desarrollador FullStack Junior',
+            company: 'Proyectos Independientes',
+            period: '2023 - 2024',
             category: 'Fullstack',
-            period: '2021 - 2022',
-            company: 'Proyectos Open Source',
             description: [
-              'Portafolio interactivo con emulación de Windows 95/98.',
-              'APIs RESTful con Node.js, Express y bases de datos relacionales.',
-              'Integración de Web Audio API y animaciones CSS retro.',
+              'Construcción de aplicaciones fullstack con Node.js, Express y bases de datos relacionales PostgreSQL.',
+              'Despliegue y mantenimiento continuo de proyectos web en plataformas cloud.',
             ],
-            tags: ['React', 'Node.js', 'Web Audio', 'PostgreSQL'],
-            link: 'https://github.com',
-            github: 'https://github.com',
+            tags: ['Node.js', 'PostgreSQL', 'Docker', 'React'],
+            link: 'https://github.com/xDennisf',
           },
         ],
       },
-      contactSection: {
-        sectionTitle: 'CONTACTO_DAEMON.EXE',
-        headline: 'CONSTRUYAMOS\nALGO INCREÍBLE\nJUNTOS.',
-        subtitle: 'Disponible para proyectos freelance y oportunidades a tiempo completo.',
-        ctaButton: 'PONTE EN CONTACTO →',
-      },
-    },
-    os: {
-      startMenu: {
-        banner: 'Windows',
-        landingView: 'Vista Landing (One-Page)',
-        about: 'Sobre mí / Bio',
-        projects: 'Proyectos & Experiencias',
-        paint: 'Paint (Retrato & Dibujo)',
-        contact: 'Contacto',
-        clippy: 'Asistente Clippy',
-        restart: 'Reiniciar SO...',
-      },
-      desktopIcons: {
-        landing: 'Vista Landing\n(One-Page)',
-        about: 'Dennis Fuentes\nBio & Perfil',
-        portfolio: 'Portafolio\nProyectos',
-        paint: 'Paint\nDibujo',
-        contact: 'Contacto\nEmail',
-      },
-      windowTitles: {
-        about: 'Sobre mí - Perfil & Habilidades',
-        paint: 'Dennis Fuentes - Paint',
-        projects: 'Experiencias & Proyectos',
-        contact: 'Contacto',
-        clippy: '¡Asistente Virtual Clippy!',
-      },
-      systemTray: {
-        langTooltip: 'Idioma: Español (clic para cambiar a English)',
-        clockFallback: '12:00 PM',
-      },
     },
     aboutApp: {
-      traits: ['Creativo', 'Riguroso', 'Autónomo', 'Dinámico', 'Colaborativo'],
+      traits: ['Creativo', 'Riguroso', 'Autónomo', 'Dinámico', 'Trabajo en equipo'],
       toolbar: {
         folder: 'Carpeta',
         home: 'Inicio',
         back: 'Atrás',
         forward: 'Adelante',
-        refresh: 'Actualizar',
+        refresh: 'Recargar',
       },
-      formationTitle: 'Formación & Perfil :',
+      formationTitle: 'Formación Académica',
       formationItems: [
-        '• Bachelor New Media Design - Suecia (Jönköping Univ.)',
-        '• BTS SIO - Desarrollo de Software & Nuevas Tecnologías',
+        '• Ingeniería de Software / Sistemas Computacionales',
+        '• Desarrollo Web FullStack & Arquitectura Frontend',
       ],
-      quote: '"Enfocado en crear experiencias web inmersivas, código limpio y arquitectura frontend moderna."',
-      skillsTitle: 'Habilidades & Competencias :',
-      status: 'Estado: Listo',
+      quote: '"Combinando la rigurosidad técnica con el diseño interactivo."',
+      skillsTitle: 'Competencias Técnicas',
+      status: 'Listo',
       internetZone: 'Zona de Internet',
     },
     projectsApp: {
@@ -384,212 +462,315 @@ export const translations: Record<Language, Translations> = {
         fullstack: 'Fullstack',
       },
       toolbar: {
-        folder: 'Carpeta',
+        folder: 'Carpetas',
         home: 'Inicio',
         back: 'Atrás',
         forward: 'Adelante',
         copy: 'Copiar',
       },
       viewProject: 'Ver Proyecto ↗',
-      itemsCount: (count: number) => `${count} elemento(s) cargados`,
+      itemsCount: (n: number) => `${n} elementos`,
       mode: 'Modo Explorador',
     },
     contactApp: {
-      languagesSpoken: 'Español, Inglés',
+      emailSubject: 'Contacto desde Portafolio Windows 98',
+      languagesSpoken: 'Español / Inglés',
       copiedAlert: '✓ ¡Email copiado al portapapeles!',
       copyButton: 'Copiar Email',
-      sendButton: 'Contactar',
-      emailSubject: 'Contacto desde Portafolio Retro',
+      sendButton: 'Enviar Correo',
     },
     clippy: {
-      messages: [
-        '¡Hola! Parece que estás explorando mi portafolio. ¿Te gustaría ver mis proyectos?',
-        'Consejo: Puedes arrastrar y redimensionar todas las ventanas como en Windows 98.',
-        '¿Sabías que puedes dibujar libremente en la aplicación de Paint?',
-        '¡No olvides revisar mis habilidades con barras de progreso estilo retro!',
-        'Haz doble clic en cualquier icono del escritorio para abrir una aplicación.',
+      landingMessages: [
+        '¡Hola! Estás explorando el portafolio de Dennis. ¡Es un FullStack Developer listo para crear proyectos de alto impacto!',
+        '¿Sabías que arriba puedes pulsar [ MODO ESCRITORIO OS ↗ ] para dibujar en Paint y explorar ventanas interactivas?',
+        'Puedes ver el código y repositorios de cada proyecto haciendo clic en las tarjetas o en su botón de GitHub.',
+        '¿Buscas un desarrollador para tu equipo o proyecto freelance? Haz clic en "CONTACTAR" para enviarle un correo directo.',
+        'Puedes cambiar entre Español e Inglés en cualquier momento desde el selector superior.',
       ],
-      nextTip: 'Siguiente Consejo',
+      osMessages: [
+        '¡Bienvenido al escritorio de Windows 98! Haz clic o toca los iconos del escritorio para abrir aplicaciones.',
+        '¿Sabías que puedes dibujar libremente y cambiar de colores en la ventana de MS Paint?',
+        'Puedes arrastrar, minimizar, maximizar y redimensionar las ventanas como en el Windows 98 original.',
+        'Usa el botón "Start" de la barra inferior para reiniciar el sistema o volver rápidamente a la Vista Landing.',
+        '¿Buscas contratar a Dennis? ¡Abre la ventana de Contacto o envíale un correo directo!',
+      ],
+      messages: [
+        '¡Hola! Haz clic en el botón superior para explorar el modo OS a pantalla completa.',
+        '¿Sabías que puedes dibujar sobre mi foto en la ventana de MS Paint?',
+        '¡Haz doble clic en los iconos del escritorio para abrir más ventanas!',
+        '¿Buscas un desarrollador FullStack? ¡Estás en el lugar indicado!',
+      ],
+      clickMe: '¡Haz clic para ver otro tip!',
+      nextTip: 'Siguiente consejo',
       contactBtn: 'Contactar',
-      clickMe: '¡Haz clic en mí!',
-    },
-  },
-  en: {
-    common: {
-      ready: 'Ready • 100% Windows 98',
-      loading: 'Loading...',
-      copied: '✓ Email copied to clipboard!',
-      copyEmail: 'Copy Email',
-      contact: 'Contact',
-      getInTouch: 'GET IN TOUCH →',
-      soundActive: 'Sound enabled (click to mute)',
-      soundMuted: 'Sound muted (click to unmute)',
-      close: 'Close',
-      minimize: 'Minimize',
-      maximize: 'Maximize',
-      openOsMode: '[ DESKTOP OS MODE ↗ ]',
-      viewLandingMode: 'Landing View (One-Page)',
-      address: 'Address:',
-      allRightsReserved: 'All rights reserved.',
-      statusReady: 'Status: Ready',
-      internetZone: 'Internet Zone',
-      explorerMode: 'Explorer Mode',
-      itemsLoaded: (count: number) => `${count} item(s) loaded`,
-    },
-    landing: {
-      pageTitle: 'Dennis Fuentes - Portfolio',
-      brandBadge: 'DENNIS_DEV.EXE',
-      nav: {
-        skills: 'Skills',
-        projects: 'Projects',
-        experience: 'Experience',
-        certifications: 'Certifications',
-      },
-      hero: {
-        tag: "★ HEY, I'M DENNIS",
-        role1: 'FULLSTACK',
-        role2: 'DEVELOPER',
-        bio: 'I build modern, scalable and interactive web applications, turning creative ideas into high-impact digital products with clean, efficient code.',
-        viewWork: 'VIEW MY WORK',
-        downloadResume: 'DOWNLOAD RESUME',
-        connectWithMe: 'CONNECT WITH ME :',
-        paintTitle: 'MS Paint - Portrait.bmp',
-        codeSnippet: {
-          code: "'TypeScript'",
-          builds: "'React & 98.css'",
-          deploy: "'Vercel'",
-          passion: "'Solving problems'",
-        },
-      },
-      skills: {
-        sectionTitle: 'SKILLS →',
-      },
-      featuredProjects: {
-        sectionTitle: 'FEATURED_PROJECTS.EXE',
-        activeBadge: 'ACTIVE PROJECT',
-        viewDetails: 'VIEW DETAILS',
-        projects: [
-          {
-            title: 'WEATHERLY',
-            subtitle: 'Real-time weather application with interactive charts, extended forecasts, and modern UI.',
-            tags: ['React', 'TypeScript', 'API', 'Tailwind'],
-            color: '#008080',
-            icon: '🌤️ 24°C',
-            link: 'https://github.com',
-          },
-          {
-            title: 'RETRO OS 98',
-            subtitle: 'Fully interactive web-based Windows 98 desktop with draggable windows, functional apps, and retro audio.',
-            tags: ['React', 'TypeScript', 'Web Audio', '98.css'],
-            color: '#000080',
-            icon: '💻 Win98',
-            link: 'https://github.com',
-          },
-          {
-            title: 'DESIGN SYSTEM PRO',
-            subtitle: 'Accessible UI component library and design tokens built for high-traffic SaaS products.',
-            tags: ['Storybook', 'Figma', 'TypeScript', 'CSS'],
-            color: '#800080',
-            icon: '🎨 UI/UX',
-            link: 'https://github.com',
-          },
-        ],
-      },
-      certifications: {
-        sectionTitle: 'CERTIFICATIONS.DLL',
-        items: [
-          { title: 'Bachelor New Media Design', desc: 'Jönköping Univ. (Sweden)' },
-          { title: 'BTS SIO Software Eng.', desc: 'Software Engineering & Technologies' },
-          { title: 'React & TypeScript Pro', desc: 'Scalable Frontend Architecture' },
-        ],
-        viewAll: 'VIEW ALL CERTIFICATIONS',
-      },
-      experience: {
-        sectionTitle: 'CAREER_HISTORY.LOG',
-        viewFullResume: 'VIEW FULL RESUME →',
-        experiences: [
-          {
-            id: 'exp-1',
-            title: 'Frontend & UI/UX Developer',
-            category: 'Web',
-            period: '2024 - Present',
-            company: 'Tech Studio / Freelance',
-            description: [
-              'Development of interactive SPA web applications with React, TypeScript and Tailwind.',
-              'Design of atomic design systems and scalable frontend architectures.',
-              'Lighthouse 95+ performance optimization and immersive user experience.',
-            ],
-            tags: ['React', 'TypeScript', 'Tailwind', 'Next.js', 'Figma'],
-            link: 'https://github.com',
-            github: 'https://github.com',
-          },
-          {
-            id: 'exp-2',
-            title: 'Web Designer & UI Developer',
-            category: 'Design',
-            period: '2022 - 2024',
-            company: 'Creative Digital Agency',
-            description: [
-              'Creation of interactive websites, UI/UX prototyping and layout design.',
-              'Brand identity design, advertising graphics and marketing newsletters.',
-              'Content management and web SEO optimization.',
-            ],
-            tags: ['UI/UX', 'Photoshop', 'Illustrator', 'CSS3', 'WordPress'],
-            link: 'https://github.com',
-            github: 'https://github.com',
-          },
-          {
-            id: 'exp-3',
-            title: 'Full Stack Developer & Open Source',
-            category: 'Fullstack',
-            period: '2021 - 2022',
-            company: 'Open Source Projects',
-            description: [
-              'Interactive portfolio with Windows 95/98 desktop emulation.',
-              'RESTful APIs with Node.js, Express and relational databases.',
-              'Web Audio API integration and retro CSS animations.',
-            ],
-            tags: ['React', 'Node.js', 'Web Audio', 'PostgreSQL'],
-            link: 'https://github.com',
-            github: 'https://github.com',
-          },
-        ],
-      },
-      contactSection: {
-        sectionTitle: 'CONTACT_DAEMON.EXE',
-        headline: "LET'S BUILD\nSOMETHING\nAMAZING\nTOGETHER.",
-        subtitle: 'Available for freelance projects & full-time developer roles.',
-        ctaButton: 'GET IN TOUCH →',
-      },
     },
     os: {
       startMenu: {
         banner: 'Windows',
-        landingView: 'Landing View (One-Page)',
-        about: 'About Me / Bio',
-        projects: 'Projects & Experience',
-        paint: 'Paint (Portrait & Drawing)',
-        contact: 'Contact',
-        clippy: 'Clippy Assistant',
-        restart: 'Restart OS...',
+        landingView: 'Vista Landing (One-Page)',
+        about: 'Dennis Fuentes / Bio',
+        projects: 'Proyectos & Exp.',
+        paint: 'Paint (Dibujo)',
+        contact: 'Contacto',
+        clippy: 'Asistente Clippy',
+        restart: 'Reiniciar SO...',
       },
       desktopIcons: {
-        landing: 'Landing View\n(One-Page)',
-        about: 'Dennis Fuentes\nBio & Profile',
-        portfolio: 'Portfolio\nProjects',
-        paint: 'Paint\nDrawing',
-        contact: 'Contact\nEmail',
+        landing: 'Vista Landing\n(Web)',
+        about: 'Sobre mí\n(Bio)',
+        portfolio: 'Proyectos &\nExperiencia',
+        paint: 'MS Paint\n(Dibujo)',
+        contact: 'Contacto\n(Email)',
       },
       windowTitles: {
-        about: 'About Me - Profile & Skills',
+        about: 'Sobre mí',
         paint: 'Dennis Fuentes - Paint',
-        projects: 'Experience & Projects',
-        contact: 'Contact',
-        clippy: 'Virtual Assistant Clippy!',
+        projects: 'Proyectos & Experiencias',
+        contact: 'Contacto',
+        clippy: '¡Contáctame!',
       },
-      systemTray: {
-        langTooltip: 'Language: English (click to switch to Español)',
-        clockFallback: '12:00 PM',
+    },
+  },
+  en: {
+    softwareDeveloper: 'FULLSTACK DEVELOPER',
+    heyImDennis: "★ HEY, I'M DENNIS",
+    bio: 'I build scalable web applications and turn ideas into impactful products with clean, efficient code.',
+    viewWork: 'VIEW MY WORK',
+    downloadResume: 'VIEW CV',
+    connectWithMe: 'CONNECT WITH ME :',
+    skills: 'SKILLS',
+    skillsSubtitle: 'Technologies & Tools',
+    featuredProjects: 'FEATURED PROJECTS',
+    viewDetails: 'VIEW DETAILS',
+    experience: 'EXPERIENCE',
+    viewFullResume: 'VIEW FULL RESUME',
+    letsBuild: "LET'S BUILD SOMETHING AMAZING TOGETHER.",
+    availableFor: 'Available for freelance projects and full-time or hybrid roles.',
+    getInTouch: 'GET IN TOUCH →',
+    copiedEmail: '✓ Email copied to clipboard!',
+    switchToOS: '[ DESKTOP OS MODE ↗ ]',
+    switchToLanding: 'BACK TO LANDING',
+    activeProject: 'ACTIVE PROJECT',
+    availableBadge: '● Available for hire',
+    statusReady: 'Ready • 100% Windows 98',
+    codeSnippet: {
+      code: 'TypeScript',
+      builds: 'React/CSS',
+      deploy: 'Vercel',
+      passion: 'Solving problems',
+    },
+    experienceList: [
+      {
+        title: 'Junior Frontend Developer',
+        company: 'TECHNOVA SOLUTIONS',
+        period: '2024 - PRESENT',
+        desc: 'Developing interactive user interfaces and reusable modular components with React, TypeScript, and Tailwind CSS.',
+      },
+      {
+        title: 'Junior Web Developer & UI/UX',
+        company: 'CREATIVE STUDIO',
+        period: '2023 - 2024',
+        desc: 'Building responsive web pages, crafting UI designs in Figma, and maintaining clean version control with Git.',
+      },
+      {
+        title: 'Junior FullStack Developer',
+        company: 'INDEPENDENT PROJECTS',
+        period: '2023 - 2024',
+        desc: 'Building full-stack web applications with Node.js, Express, PostgreSQL, and consuming REST APIs.',
+      },
+    ],
+    projectsList: [
+      {
+        id: 'proj-1',
+        filename: 'Weatherly.exe',
+        title: 'WEATHERLY',
+        category: 'Web',
+        categoryLabel: 'Web Application',
+        subtitle: 'Real-time weather dashboard featuring geolocation, hourly forecasts, and interactive charts.',
+        tags: ['React', 'TypeScript', 'WeatherAPI', 'Tailwind'],
+        size: '2.4 MB',
+        color: '#008080',
+        icon: '🌤️ 24°C',
+        link: 'https://github.com/xDennisf',
+      },
+      {
+        id: 'proj-2',
+        filename: 'Retro_OS98.exe',
+        title: 'RETRO OS 98',
+        category: 'Fullstack',
+        categoryLabel: 'Web Operating System',
+        subtitle: 'Interactive Windows 98 simulation environment with synthesized sound effects, draggable windows, and retro apps.',
+        tags: ['React', 'TypeScript', 'Web Audio', '98.css'],
+        size: '4.8 MB',
+        color: '#000080',
+        icon: '💻 Win98',
+        link: 'https://github.com/xDennisf',
+      },
+      {
+        id: 'proj-3',
+        filename: 'Design_System.dll',
+        title: 'DESIGN SYSTEM PRO',
+        category: 'Design',
+        categoryLabel: 'UI/UX Component Library',
+        subtitle: 'Accessible UI component library and design tokens optimized for high-traffic SaaS products.',
+        tags: ['Storybook', 'Figma', 'TypeScript', 'CSS'],
+        size: '1.8 MB',
+        color: '#800080',
+        icon: '🎨 UI/UX',
+        link: 'https://github.com/xDennisf',
+      },
+      {
+        id: 'proj-4',
+        filename: 'Crypto_Dashboard.exe',
+        title: 'CRYPTO MATRIX',
+        category: 'Web',
+        categoryLabel: 'Web Application',
+        subtitle: 'Real-time cryptocurrency and global market dashboard powered by WebSockets and TradingView charts.',
+        tags: ['Next.js', 'WebSockets', 'ChartJS', 'Tailwind'],
+        size: '3.1 MB',
+        color: '#1e3a8a',
+        icon: '📈 BTC/USD',
+        link: 'https://github.com/xDennisf',
+      },
+      {
+        id: 'proj-5',
+        filename: 'DevKanban_Pro.exe',
+        title: 'DEV KANBAN PRO',
+        category: 'Fullstack',
+        categoryLabel: 'Agile & Scrum Workspace',
+        subtitle: 'Real-time collaborative sprint and task board featuring secure authentication and drag-and-drop workflow.',
+        tags: ['React', 'Node.js', 'PostgreSQL', 'Prisma'],
+        size: '5.2 MB',
+        color: '#0f766e',
+        icon: '📋 Kanban',
+        link: 'https://github.com/xDennisf',
+      },
+      {
+        id: 'proj-6',
+        filename: 'Pixel_Editor_98.exe',
+        title: 'PIXEL STUDIO 98',
+        category: 'Design',
+        categoryLabel: 'Design & Sprite Tool',
+        subtitle: 'Browser-based 8-bit sprite and tilemap editor with PNG export, retro 16-color palettes, and layers.',
+        tags: ['HTML5 Canvas', 'TypeScript', 'PixelArt'],
+        size: '1.5 MB',
+        color: '#854d0e',
+        icon: '🖌️ 8-Bit',
+        link: 'https://github.com/xDennisf',
+      },
+      {
+        id: 'proj-7',
+        filename: 'Cloud_Store_API.sys',
+        title: 'ECOMMERCE ENGINE',
+        category: 'Fullstack',
+        categoryLabel: 'Microservices API',
+        subtitle: 'High-concurrency e-commerce backend built with Stripe Connect, Redis caching, and GraphQL endpoints.',
+        tags: ['Node.js', 'GraphQL', 'Redis', 'Docker'],
+        size: '6.4 MB',
+        color: '#374151',
+        icon: '🛒 API v2',
+        link: 'https://github.com/xDennisf',
+      },
+      {
+        id: 'proj-8',
+        filename: 'Fitness_Tracker.app',
+        title: 'FIT TRACKER PWA',
+        category: 'Web',
+        categoryLabel: 'Progressive Web App',
+        subtitle: 'Workout and nutrition tracking PWA with full offline capabilities and automatic background sync.',
+        tags: ['PWA', 'IndexedDB', 'React', 'Workbox'],
+        size: '2.8 MB',
+        color: '#047857',
+        icon: '🏃 FitSync',
+        link: 'https://github.com/xDennisf',
+      },
+    ],
+    explorer: {
+      title: 'Exploring - C:\\Projects',
+      menu: {
+        file: 'File',
+        edit: 'Edit',
+        view: 'View',
+        tools: 'Tools',
+        help: 'Help',
+      },
+      address: 'Address:',
+      foldersTitle: 'Folders',
+      treeView: 'Tree View',
+      desktop: 'Desktop',
+      projectsRoot: 'Projects (C:)',
+      allFolders: 'All (*.*)',
+      webFolder: 'Web Applications',
+      fullstackFolder: 'FullStack Systems',
+      designFolder: 'Design & UI/UX',
+      dirLabel: '📁 Directory: C:\\Projects',
+      capacityLabel: '💾 Capacity: Unlimited',
+      colFilename: 'File Name',
+      colType: 'Type / Category',
+      colStack: 'Tech Stack',
+      colAction: 'Action',
+      viewRepo: 'View Repo ↗',
+      openProject: 'OPEN PROJECT ↗',
+      sizeLabel: 'Size:',
+      activeLabel: '✓ Active',
+      techUsed: 'Technologies Used:',
+      statusCount: (visible: number, total: number) => `${visible} object(s) (${total} total)`,
+      statusReady: '100% Windows 98 Explorer',
+    },
+    common: {
+      viewLandingMode: 'Landing View (One-Page)',
+      viewOSMode: 'Windows 98 Mode (OS)',
+      mute: 'Mute',
+      unmute: 'Unmute',
+      close: 'Close',
+      minimize: 'Minimize',
+      maximize: 'Maximize',
+      restore: 'Restore',
+      address: 'Address:',
+    },
+    landing: {
+      experience: {
+        experiences: [
+          {
+            id: 'exp-1',
+            title: 'Junior Frontend Developer',
+            company: 'TechNova Solutions',
+            period: '2024 - Present',
+            category: 'Web',
+            description: [
+              'Building modern SPA web applications and reusable components using React and TypeScript.',
+              'Integrating RESTful APIs and optimizing mobile responsive performance and user experience.',
+            ],
+            tags: ['React', 'TypeScript', 'Tailwind CSS', 'Next.js'],
+            link: 'https://github.com/xDennisf',
+          },
+          {
+            id: 'exp-2',
+            title: 'Junior Web Developer & UI/UX',
+            company: 'Creative Studio',
+            period: '2023 - 2024',
+            category: 'Design',
+            description: [
+              'Developing clean, responsive websites and collaborating on UI/UX mockups in Figma.',
+              'Implementing accessible styling and smooth frontend interactive experiences.',
+            ],
+            tags: ['UI/UX', 'Figma', 'CSS3', 'JavaScript'],
+            link: 'https://github.com/xDennisf',
+          },
+          {
+            id: 'exp-3',
+            title: 'Junior FullStack Developer',
+            company: 'Independent Projects',
+            period: '2023 - 2024',
+            category: 'Fullstack',
+            description: [
+              'Creating end-to-end web applications with Node.js, Express, and PostgreSQL databases.',
+              'Managing project deployments and continuous delivery on cloud platforms.',
+            ],
+            tags: ['Node.js', 'PostgreSQL', 'Docker', 'React'],
+            link: 'https://github.com/xDennisf',
+          },
+        ],
       },
     },
     aboutApp: {
@@ -601,14 +782,14 @@ export const translations: Record<Language, Translations> = {
         forward: 'Forward',
         refresh: 'Refresh',
       },
-      formationTitle: 'Education & Profile :',
+      formationTitle: 'Education & Degrees',
       formationItems: [
-        '• Bachelor New Media Design - Sweden (Jönköping Univ.)',
-        '• BTS SIO - Software Development & New Technologies',
+        '• Software Engineering / Computer Science',
+        '• FullStack Web Development & Frontend Architecture',
       ],
-      quote: '"Focused on creating immersive web experiences, clean code, and modern frontend architecture."',
-      skillsTitle: 'Skills & Competencies :',
-      status: 'Status: Ready',
+      quote: '"Blending robust engineering with delightful interactive design."',
+      skillsTitle: 'Technical Skills',
+      status: 'Ready',
       internetZone: 'Internet Zone',
     },
     projectsApp: {
@@ -619,34 +800,73 @@ export const translations: Record<Language, Translations> = {
         fullstack: 'Fullstack',
       },
       toolbar: {
-        folder: 'Folder',
+        folder: 'Folders',
         home: 'Home',
         back: 'Back',
         forward: 'Forward',
         copy: 'Copy',
       },
       viewProject: 'View Project ↗',
-      itemsCount: (count: number) => `${count} item(s) loaded`,
+      itemsCount: (n: number) => `${n} items`,
       mode: 'Explorer Mode',
     },
     contactApp: {
-      languagesSpoken: 'Spanish, English',
+      emailSubject: 'Contact from Windows 98 Portfolio',
+      languagesSpoken: 'English / Spanish',
       copiedAlert: '✓ Email copied to clipboard!',
       copyButton: 'Copy Email',
-      sendButton: 'Contact Me',
-      emailSubject: 'Contact from Retro Portfolio',
+      sendButton: 'Send Mail',
     },
     clippy: {
-      messages: [
-        "Hi! Looks like you're exploring my portfolio. Would you like to check out my projects?",
-        'Tip: You can drag and resize all windows just like in Windows 98.',
-        'Did you know you can draw freely on the Paint application?',
-        "Don't forget to check out my skills with retro-style progress bars!",
-        'Double-click any desktop icon to open an application.',
+      landingMessages: [
+        "Hi! You're browsing Dennis's portfolio. He's a FullStack Developer ready to build high-impact web products!",
+        "Did you know? Click the top button [ DESKTOP OS MODE ↗ ] to explore interactive windows and draw in MS Paint!",
+        "You can inspect live code and repositories by clicking project cards or the GitHub badge.",
+        "Looking to hire a developer for your team or freelance project? Click 'GET IN TOUCH' to send him an email.",
+        "You can toggle between English and Spanish anytime from the top language selector.",
       ],
+      osMessages: [
+        "Welcome to the Windows 98 desktop! Click or tap desktop icons to launch retro applications.",
+        "Did you know? You can freely draw and change tool sizes in the MS Paint window!",
+        "You can drag, minimize, maximize, and resize windows just like in genuine Windows 98.",
+        "Click the 'Start' button in the bottom taskbar to restart or jump back to the Landing view.",
+        "Looking to hire Dennis? Open the Contact window or send him an email directly!",
+      ],
+      messages: [
+        'Hi! Click the top button to explore full-screen Windows 98 mode.',
+        'Did you know you can draw on my photo in the MS Paint window?',
+        'Double-click desktop icons to open more applications!',
+        'Looking for a FullStack Developer? You are in the right place!',
+      ],
+      clickMe: 'Click to see next tip!',
       nextTip: 'Next Tip',
-      contactBtn: 'Contact',
-      clickMe: 'Click me!',
+      contactBtn: 'Contact Me',
+    },
+    os: {
+      startMenu: {
+        banner: 'Windows',
+        landingView: 'Landing View (One-Page)',
+        about: 'About Dennis / Bio',
+        projects: 'Projects & Exp.',
+        paint: 'Paint (Drawing)',
+        contact: 'Contact',
+        clippy: 'Clippy Assistant',
+        restart: 'Restart OS...',
+      },
+      desktopIcons: {
+        landing: 'Landing View\n(Web)',
+        about: 'About Me\n(Bio)',
+        portfolio: 'Projects &\nExperience',
+        paint: 'MS Paint\n(Draw)',
+        contact: 'Contact\n(Email)',
+      },
+      windowTitles: {
+        about: 'About Me',
+        paint: 'Dennis Fuentes - Paint',
+        projects: 'Projects & Experiences',
+        contact: 'Contact',
+        clippy: 'Contact Me!',
+      },
     },
   },
 };

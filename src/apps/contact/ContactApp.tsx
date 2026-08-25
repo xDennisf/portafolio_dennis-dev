@@ -24,7 +24,8 @@ export const ContactApp: React.FC = () => {
 
   const handleContactAction = () => {
     soundEngine.playDing();
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(t.contactApp.emailSubject)}`;
+    const encodedSubject = encodeURIComponent(t.contactApp.emailSubject);
+    window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${encodedSubject}`, '_blank', 'noopener,noreferrer');
   };
 
   return (

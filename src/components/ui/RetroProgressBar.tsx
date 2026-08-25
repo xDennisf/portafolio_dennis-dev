@@ -20,7 +20,6 @@ export const RetroProgressBar: React.FC<RetroProgressBarProps> = ({
       {label && (
         <div className="flex justify-between items-center text-xs font-bold font-sans tracking-wide text-black mb-0.5 uppercase">
           <span>{label}</span>
-          <span className="text-[10px] text-gray-700 font-mono">{value}%</span>
         </div>
       )}
       {/* Sunken beveled container */}

@@ -3,12 +3,11 @@ import { DesktopIcon } from './DesktopIcon';
 import { WindowManager } from './WindowManager';
 import { useOS } from '../../context/OSContext';
 import { useLanguage } from '../../context/LanguageContext';
-import { Win98Icon } from '../ui/Win98Icon';
 import type { DesktopIconData } from '../../types/os';
 
 export const Desktop: React.FC = () => {
-  const { closeStartMenu, switchToLanding } = useOS();
-  const { t } = useLanguage();
+  const { closeStartMenu } = useOS();
+  const { t, language } = useLanguage();
 
   const desktopIcons: DesktopIconData[] = [
     {
@@ -18,15 +17,15 @@ export const Desktop: React.FC = () => {
       action: 'open_landing',
     },
     {
-      id: 'icon-user',
+      id: 'icon-about',
       title: t.os.desktopIcons.about,
       iconName: 'notepad',
       windowId: 'about',
     },
     {
-      id: 'icon-portfolio',
+      id: 'icon-projects',
       title: t.os.desktopIcons.portfolio,
-      iconName: 'folder',
+      iconName: 'projects',
       windowId: 'projects',
     },
     {
@@ -55,29 +54,23 @@ export const Desktop: React.FC = () => {
         backgroundImage: 'radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03) 0%, transparent 80%)',
       }}
     >
-      {/* Desktop Icons Row at the top left */}
-      <div className="absolute top-3 left-3 flex flex-wrap items-start gap-4 z-0 pointer-events-auto max-w-xl">
+      {/* Desktop Icons Container */}
+      <div className="absolute top-4 left-4 z-0 pointer-events-auto flex flex-row flex-wrap sm:flex-col sm:flex-wrap gap-3 max-h-[calc(100vh-80px)] items-start content-start">
         {desktopIcons.map((icon) => (
           <DesktopIcon key={icon.id} iconData={icon} />
         ))}
       </div>
 
-      {/* Quick Return to Landing Page Button in Top Right */}
-      <div className="absolute top-3 right-4 z-10 flex items-center gap-2">
-        <button
-          onClick={switchToLanding}
-          className="px-2.5 py-1 text-xs font-bold border-2 border-t-white border-l-white border-b-black border-r-black bg-[#c0c0c0] active:border-t-black active:border-l-black active:border-b-white active:border-r-white hover:bg-white flex items-center gap-1.5 cursor-pointer shadow-md"
-          title={t.common.viewLandingMode}
-        >
-          <Win98Icon name="explorer" size={16} />
-          <span>{t.common.viewLandingMode}</span>
-        </button>
-      </div>
-
-      {/* Retro Watermark / Subtitle */}
-      <div className="absolute bottom-10 right-6 text-right pointer-events-none opacity-20 text-white select-none">
-        <div className="text-3xl font-bold font-serif">Windows 98</div>
-        <div className="text-xs font-mono">Full Screen Edition</div>
+      {/* Iconic "Activar Windows" Watermark */}
+      <div className="absolute bottom-10 right-3 sm:right-6 text-right pointer-events-none opacity-45 text-white select-none font-sans leading-snug">
+        <div className="text-sm sm:text-base font-normal tracking-wide drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
+          {language === 'es' ? 'Activar Windows' : 'Activate Windows'}
+        </div>
+        <div className="text-[10px] sm:text-xs text-white/80 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
+          {language === 'es'
+            ? 'Ve a Configuración para activar Windows.'
+            : 'Go to Settings to activate Windows.'}
+        </div>
       </div>
 
       {/* Windows Layer */}
@@ -85,3 +78,5 @@ export const Desktop: React.FC = () => {
     </div>
   );
 };
+
+export default Desktop;

@@ -36,7 +36,7 @@ export const OSProvider: React.FC<{ children: React.ReactNode }> = ({ children }
   });
 
   const [, setHighestZIndex] = useState<number>(100);
-  const [activeWindowId, setActiveWindowId] = useState<WindowId | null>('about');
+  const [activeWindowId, setActiveWindowId] = useState<WindowId | null>(null);
   const [isStartMenuOpen, setIsStartMenuOpen] = useState<boolean>(false);
   const [isMuted, setIsMuted] = useState<boolean>(false);
 

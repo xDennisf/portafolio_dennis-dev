@@ -1,6 +1,21 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { soundEngine } from '../../hooks/useSoundEffects';
 import { useLanguage } from '../../context/LanguageContext';
+import {
+  Pencil,
+  Paintbrush,
+  Eraser,
+  PaintBucket,
+  Pipette,
+  Type,
+  Square,
+  Circle,
+  Slash,
+  Sparkles,
+  RotateCcw,
+  Download,
+  Trash2,
+} from 'lucide-react';
 
 const PAINT_COLORS = [
   '#000000', '#808080', '#800000', '#808000', '#008000', '#008080', '#000080', '#800080',
@@ -9,78 +24,229 @@ const PAINT_COLORS = [
   '#ffff80', '#00ff80', '#80ffff', '#8080ff', '#ff0080', '#ff8040',
 ];
 
+interface Tool {
+  id: string;
+  name: string;
+  icon: React.ReactNode;
+}
+
 export const PaintApp: React.FC = () => {
   const { language } = useLanguage();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [selectedTool, setSelectedTool] = useState<string>('pencil');
   const [currentColor, setCurrentColor] = useState<string>('#000080');
+  const [brushSize, setBrushSize] = useState<number>(3);
   const [isDrawing, setIsDrawing] = useState<boolean>(false);
 
   const isEs = language === 'es';
 
-  const tools = [
-    { id: 'select', icon: '✂️', label: isEs ? 'Seleccionar' : 'Select' },
-    { id: 'lasso', icon: '🪄', label: isEs ? 'Lazo' : 'Lasso' },
-    { id: 'eraser', icon: '🧼', label: isEs ? 'Borrador' : 'Eraser' },
-    { id: 'fill', icon: '🪣', label: isEs ? 'Relleno' : 'Fill' },
-    { id: 'picker', icon: '💉', label: isEs ? 'Cuentagotas' : 'Color Picker' },
-    { id: 'zoom', icon: '🔍', label: isEs ? 'Lupa' : 'Zoom' },
-    { id: 'pencil', icon: '✏️', label: isEs ? 'Lápiz' : 'Pencil' },
-    { id: 'brush', icon: '🖌️', label: isEs ? 'Pincel' : 'Brush' },
-    { id: 'airbrush', icon: '💨', label: isEs ? 'Aerógrafo' : 'Airbrush' },
-    { id: 'text', icon: '🅰️', label: isEs ? 'Texto' : 'Text' },
-    { id: 'line', icon: '📏', label: isEs ? 'Línea' : 'Line' },
-    { id: 'curve', icon: '〰️', label: isEs ? 'Curva' : 'Curve' },
-    { id: 'rect', icon: '⬜', label: isEs ? 'Rectángulo' : 'Rectangle' },
-    { id: 'circle', icon: '⭕', label: isEs ? 'Elipse' : 'Ellipse' },
+  // Crisp High-Contrast Lucide Tool Icons
+  const tools: Tool[] = [
+    {
+      id: 'pencil',
+      name: isEs ? 'Lápiz' : 'Pencil',
+      icon: <Pencil size={15} strokeWidth={2.5} className="text-black" />,
+    },
+    {
+      id: 'brush',
+      name: isEs ? 'Pincel' : 'Brush',
+      icon: <Paintbrush size={15} strokeWidth={2.5} className="text-black" />,
+    },
+    {
+      id: 'airbrush',
+      name: isEs ? 'Aerógrafo / Spray' : 'Airbrush',
+      icon: <Sparkles size={15} strokeWidth={2.5} className="text-black" />,
+    },
+    {
+      id: 'eraser',
+      name: isEs ? 'Borrador' : 'Eraser',
+      icon: <Eraser size={15} strokeWidth={2.5} className="text-black" />,
+    },
+    {
+      id: 'bucket',
+      name: isEs ? 'Relleno' : 'Fill Bucket',
+      icon: <PaintBucket size={15} strokeWidth={2.5} className="text-black" />,
+    },
+    {
+      id: 'picker',
+      name: isEs ? 'Cuentagotas' : 'Color Picker',
+      icon: <Pipette size={15} strokeWidth={2.5} className="text-black" />,
+    },
+    {
+      id: 'line',
+      name: isEs ? 'Línea' : 'Line',
+      icon: <Slash size={15} strokeWidth={2.5} className="text-black" />,
+    },
+    {
+      id: 'rect',
+      name: isEs ? 'Rectángulo' : 'Rectangle',
+      icon: <Square size={15} strokeWidth={2.5} className="text-black" />,
+    },
+    {
+      id: 'circle',
+      name: isEs ? 'Círculo' : 'Circle',
+      icon: <Circle size={15} strokeWidth={2.5} className="text-black" />,
+    },
+    {
+      id: 'text',
+      name: isEs ? 'Texto' : 'Text',
+      icon: <Type size={15} strokeWidth={2.5} className="text-black font-bold" />,
+    },
   ];
 
-  const menuItems = isEs
-    ? ['Archivo', 'Edición', 'Ver', 'Imagen', 'Colores', 'Ayuda']
-    : ['File', 'Edit', 'View', 'Image', 'Colors', 'Help'];
+  // Draw the initial developer portrait on the canvas
+  const drawDeveloperPortrait = (ctx: CanvasRenderingContext2D, width: number, height: number) => {
+    // 1. Clean White Canvas
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, width, height);
 
-  // Initialize canvas with avatar placeholder
+    // 2. Outer Retro Window Frame on Canvas
+    ctx.fillStyle = '#c0c0c0';
+    ctx.fillRect(15, 15, width - 30, height - 30);
+
+    // 3D Borders on frame
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(15, 15, width - 30, 2);
+    ctx.fillRect(15, 15, 2, height - 30);
+    ctx.fillStyle = '#808080';
+    ctx.fillRect(15, height - 17, width - 30, 2);
+    ctx.fillRect(width - 17, 15, 2, height - 30);
+
+    // 3. Navy Blue Title Bar on portrait
+    ctx.fillStyle = '#000080';
+    ctx.fillRect(18, 18, width - 36, 20);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 11px Tahoma, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('🖼️ DENNIS_FUENTES.BMP', 24, 32);
+
+    // 4. Inner Canvas Window (Sunken Dark Blue Cyber Background)
+    const innerX = 20;
+    const innerY = 40;
+    const innerW = width - 40;
+    const innerH = height - 58;
+
+    const grad = ctx.createLinearGradient(innerX, innerY, innerX, innerY + innerH);
+    grad.addColorStop(0, '#000050');
+    grad.addColorStop(1, '#001a40');
+    ctx.fillStyle = grad;
+    ctx.fillRect(innerX, innerY, innerW, innerH);
+
+    // Grid lines for developer cyberpunk retro effect
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.12)';
+    ctx.lineWidth = 1;
+    for (let x = innerX; x < innerX + innerW; x += 16) {
+      ctx.beginPath();
+      ctx.moveTo(x, innerY);
+      ctx.lineTo(x, innerY + innerH);
+      ctx.stroke();
+    }
+    for (let y = innerY; y < innerY + innerH; y += 16) {
+      ctx.beginPath();
+      ctx.moveTo(innerX, y);
+      ctx.lineTo(innerX + innerW, y);
+      ctx.stroke();
+    }
+
+    // 5. Developer Avatar Circle
+    const centerX = width / 2;
+    const avatarY = innerY + 60;
+
+    // Glowing circle border
+    ctx.beginPath();
+    ctx.arc(centerX, avatarY, 40, 0, Math.PI * 2);
+    ctx.fillStyle = '#1084d0';
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#ffffff';
+    ctx.stroke();
+
+    // Developer Emoji
+    ctx.font = '40px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('👨‍💻', centerX, avatarY);
+
+    // 6. Name and Badges
+    ctx.font = 'bold 14px Tahoma, sans-serif';
+    ctx.fillStyle = '#ffff00';
+    ctx.textAlign = 'center';
+    ctx.fillText('Dennis Fuentes', centerX, innerY + 118);
+
+    ctx.font = 'bold 11px "Courier New", monospace';
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillText('< FullStack Developer />', centerX, innerY + 136);
+
+    // 7. Interactive Drawing Tag
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(centerX - 100, innerY + 152, 200, 20);
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(centerX - 100, innerY + 152, 200, 20);
+
+    ctx.font = 'bold 10px Tahoma, sans-serif';
+    ctx.fillStyle = '#000080';
+    ctx.fillText(
+      isEs ? '✏️ ¡Dibuja o personaliza sobre mí!' : '✏️ Draw or doodle over me!',
+      centerX,
+      innerY + 165
+    );
+  };
+
+  // Initialize Canvas
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Fill white canvas
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    drawDeveloperPortrait(ctx, canvas.width, canvas.height);
+  }, [isEs]);
 
-    // Draw retro profile portrait placeholder
-    ctx.fillStyle = '#1e293b';
-    ctx.fillRect(20, 20, canvas.width - 40, canvas.height - 40);
-
-    // Gradient background inside portrait
-    const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-    grad.addColorStop(0, '#0f172a');
-    grad.addColorStop(1, '#334155');
-    ctx.fillStyle = grad;
-    ctx.fillRect(24, 24, canvas.width - 48, canvas.height - 48);
-
-    // Draw avatar silhouette / retro art
-    ctx.fillStyle = '#38bdf8';
-    ctx.beginPath();
-    ctx.arc(canvas.width / 2, canvas.height / 2 - 15, 35, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Body
-    ctx.beginPath();
-    ctx.arc(canvas.width / 2, canvas.height / 2 + 50, 45, Math.PI, Math.PI * 2);
-    ctx.fill();
-
-    // Welcome text
-    ctx.font = 'bold 12px monospace';
-    ctx.fillStyle = '#ffffff';
-    ctx.textAlign = 'center';
-    ctx.fillText(isEs ? '¡Dibuja sobre mí!' : 'Draw on me!', canvas.width / 2, canvas.height - 35);
-  }, [language, isEs]);
-
+  // Drawing Handlers
   const startDrawing = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
     setIsDrawing(true);
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX;
+    const clientY = 'touches' in e ? e.touches[0].clientY : e.clientY;
+    const x = (clientX - rect.left) * scaleX;
+    const y = (clientY - rect.top) * scaleY;
+
+    if (selectedTool === 'bucket') {
+      // Fill canvas
+      soundEngine.playClick();
+      ctx.fillStyle = currentColor;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
+
+    if (selectedTool === 'picker') {
+      // Pick color under cursor
+      const pixel = ctx.getImageData(x, y, 1, 1).data;
+      const hex = `#${((1 << 24) + (pixel[0] << 16) + (pixel[1] << 8) + pixel[2]).toString(16).slice(1)}`;
+      setCurrentColor(hex);
+      soundEngine.playDing();
+      setSelectedTool('pencil');
+      return;
+    }
+
+    if (selectedTool === 'text') {
+      const text = prompt(isEs ? 'Escribe tu texto para el lienzo:' : 'Enter text for canvas:');
+      if (text) {
+        ctx.font = 'bold 16px Tahoma, sans-serif';
+        ctx.fillStyle = currentColor;
+        ctx.fillText(text, x, y);
+      }
+      return;
+    }
+
     draw(e);
   };
 
@@ -100,14 +266,34 @@ export const PaintApp: React.FC = () => {
     if (!ctx) return;
 
     const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+
     const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX;
     const clientY = 'touches' in e ? e.touches[0].clientY : e.clientY;
 
-    const x = clientX - rect.left;
-    const y = clientY - rect.top;
+    const x = (clientX - rect.left) * scaleX;
+    const y = (clientY - rect.top) * scaleY;
 
-    ctx.lineWidth = selectedTool === 'brush' ? 6 : selectedTool === 'eraser' ? 12 : 2;
+    if (selectedTool === 'airbrush') {
+      // Airbrush / Spray effect
+      ctx.fillStyle = currentColor;
+      const density = 25;
+      const radius = brushSize * 3;
+      for (let i = 0; i < density; i++) {
+        const offsetX = (Math.random() - 0.5) * radius * 2;
+        const offsetY = (Math.random() - 0.5) * radius * 2;
+        if (offsetX * offsetX + offsetY * offsetY <= radius * radius) {
+          ctx.fillRect(x + offsetX, y + offsetY, 1.5, 1.5);
+        }
+      }
+      return;
+    }
+
+    ctx.lineWidth =
+      selectedTool === 'brush' ? brushSize * 3 : selectedTool === 'eraser' ? 18 : brushSize;
     ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
     ctx.strokeStyle = selectedTool === 'eraser' ? '#ffffff' : currentColor;
 
     ctx.lineTo(x, y);
@@ -116,7 +302,17 @@ export const PaintApp: React.FC = () => {
     ctx.moveTo(x, y);
   };
 
-  const handleClear = () => {
+  // Menu Actions
+  const handleResetPortrait = () => {
+    soundEngine.playDing();
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    drawDeveloperPortrait(ctx, canvas.width, canvas.height);
+  };
+
+  const handleClearBlank = () => {
     soundEngine.playClick();
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -126,57 +322,129 @@ export const PaintApp: React.FC = () => {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
   };
 
+  const handleDownload = () => {
+    soundEngine.playDing();
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const link = document.createElement('a');
+    link.download = 'dennis_fuentes_paint.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  };
+
   return (
     <div className="flex flex-col h-full text-xs font-sans select-none bg-[#c0c0c0]">
-      {/* Paint Menu */}
-      <div className="flex items-center gap-2 px-1 py-0.5 border-b border-[#808080] text-[11px]">
-        {menuItems.map((item) => (
-          <button
-            key={item}
-            onClick={() => soundEngine.playClick()}
-            className="hover:bg-[#000080] hover:text-white px-1 py-0.2 cursor-pointer"
-          >
-            {item}
-          </button>
-        ))}
+      {/* Menu Bar */}
+      <div className="flex items-center gap-1 px-1.5 py-1 border-b border-[#808080] text-[11px] bg-[#c0c0c0]">
         <button
-          onClick={handleClear}
-          className="ml-auto text-[10px] px-1.5 py-0.5 border border-[#808080] bg-[#dfdfdf] active:bg-[#c0c0c0] font-sans"
-          title={isEs ? 'Limpiar Lienzo' : 'Clear Canvas'}
+          onClick={handleResetPortrait}
+          className="px-2 py-0.5 border border-t-white border-l-white border-b-[#808080] border-r-[#808080] bg-[#c0c0c0] hover:bg-[#dfdfdf] active:border-t-[#808080] active:border-l-[#808080] active:border-b-white active:border-r-white flex items-center gap-1 cursor-pointer font-bold"
         >
-          {isEs ? 'Limpiar' : 'Clear'}
+          <RotateCcw size={12} className="text-[#000080]" />
+          <span>{isEs ? 'Restaurar Retrato' : 'Reset Portrait'}</span>
+        </button>
+
+        <button
+          onClick={handleClearBlank}
+          className="px-2 py-0.5 border border-t-white border-l-white border-b-[#808080] border-r-[#808080] bg-[#c0c0c0] hover:bg-[#dfdfdf] active:border-t-[#808080] active:border-l-[#808080] active:border-b-white active:border-r-white flex items-center gap-1 cursor-pointer"
+        >
+          <Trash2 size={12} className="text-gray-700" />
+          <span>{isEs ? 'Lienzo en Blanco' : 'Blank Canvas'}</span>
+        </button>
+
+        <button
+          onClick={handleDownload}
+          className="px-2 py-0.5 border border-t-white border-l-white border-b-[#808080] border-r-[#808080] bg-[#dfdfdf] hover:bg-white active:border-t-[#808080] active:border-l-[#808080] active:border-b-white active:border-r-white flex items-center gap-1 cursor-pointer text-[#000080] font-bold ml-auto"
+        >
+          <Download size={12} />
+          <span>{isEs ? 'Guardar PNG' : 'Save PNG'}</span>
         </button>
       </div>
 
-      {/* Main Paint Workspace */}
-      <div className="flex flex-1 overflow-hidden p-1 gap-1">
-        {/* Tool Box (2 Columns) */}
-        <div className="w-14 grid grid-cols-2 gap-0.5 p-0.5 bg-[#c0c0c0] border border-[#808080] shadow-[inset_1px_1px_0px_#fff]">
-          {tools.map((tool) => (
-            <button
-              key={tool.id}
-              title={tool.label}
-              onClick={() => {
-                soundEngine.playClick();
-                setSelectedTool(tool.id);
-              }}
-              className={`w-6 h-6 flex items-center justify-center text-xs border ${
-                selectedTool === tool.id
-                  ? 'border-t-[#808080] border-l-[#808080] border-b-white border-r-white bg-[#dfdfdf] shadow-[inset_1px_1px_0px_#000]'
-                  : 'border-t-white border-l-white border-b-[#808080] border-r-[#808080] bg-[#c0c0c0] hover:bg-[#dfdfdf]'
-              }`}
-            >
-              {tool.icon}
-            </button>
-          ))}
+      {/* Main Workspace: Left Tool Box + Center Canvas */}
+      <div className="flex flex-1 overflow-hidden p-1.5 gap-1.5 items-stretch bg-[#dfdfdf]">
+        {/* Left Vertical Tool Box */}
+        <div className="w-[66px] bg-[#c0c0c0] p-1 border border-t-white border-l-white border-b-[#808080] border-r-[#808080] flex flex-col gap-1 shrink-0">
+          <div className="text-[9px] font-bold text-center text-gray-700 uppercase border-b border-[#808080] pb-0.5">
+            Tools
+          </div>
+
+          {/* 2-Column Tool Grid */}
+          <div className="grid grid-cols-2 gap-1 justify-items-center">
+            {tools.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                title={t.name}
+                onClick={() => {
+                  soundEngine.playClick();
+                  setSelectedTool(t.id);
+                }}
+                style={{
+                  minWidth: '26px',
+                  maxWidth: '26px',
+                  minHeight: '26px',
+                  maxHeight: '26px',
+                  width: '26px',
+                  height: '26px',
+                  padding: 0,
+                  margin: 0,
+                  boxSizing: 'border-box',
+                }}
+                className={`flex items-center justify-center cursor-pointer ${
+                  selectedTool === t.id
+                    ? 'border-2 border-t-[#808080] border-l-[#808080] border-b-white border-r-white bg-[#ffffff] shadow-[inset_1px_1px_0px_#000]'
+                    : 'border border-t-white border-l-white border-b-[#808080] border-r-[#808080] bg-[#c0c0c0] hover:bg-[#dfdfdf] active:border-t-[#808080] active:border-l-[#808080] active:border-b-white active:border-r-white'
+                }`}
+              >
+                {t.icon}
+              </button>
+            ))}
+          </div>
+
+          {/* Stroke Size Selector */}
+          <div className="mt-auto border-t border-[#808080] pt-1 flex flex-col items-center gap-1">
+            <span className="text-[8px] font-bold text-gray-600">SIZE</span>
+            <div className="flex flex-col gap-0.5 w-full">
+              {[2, 4, 8].map((size) => (
+                <button
+                  key={size}
+                  type="button"
+                  onClick={() => {
+                    soundEngine.playClick();
+                    setBrushSize(size);
+                  }}
+                  style={{
+                    minWidth: '100%',
+                    maxWidth: '100%',
+                    minHeight: '18px',
+                    height: '18px',
+                    padding: 0,
+                    margin: 0,
+                    boxSizing: 'border-box',
+                  }}
+                  className={`w-full flex items-center justify-center border cursor-pointer ${
+                    brushSize === size
+                      ? 'bg-white border-black shadow-[inset_1px_1px_0px_#000]'
+                      : 'bg-[#c0c0c0] border-transparent hover:bg-[#dfdfdf]'
+                  }`}
+                >
+                  <div
+                    className="bg-black rounded-full"
+                    style={{ width: `${size * 1.6}px`, height: `${size * 1.6}px` }}
+                  />
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* Canvas Area */}
-        <div className="flex-1 overflow-auto bg-[#808080] p-1 flex items-center justify-center border border-[#808080]">
+        {/* Center Canvas in Sunken Container */}
+        <div className="flex-1 bg-[#808080] border-2 border-[#808080] shadow-[inset_2px_2px_0px_#000] p-2 flex items-center justify-center overflow-auto">
           <canvas
             ref={canvasRef}
-            width={280}
-            height={220}
+            width={380}
+            height={270}
             onMouseDown={startDrawing}
             onMouseUp={stopDrawing}
             onMouseMove={draw}
@@ -184,23 +452,23 @@ export const PaintApp: React.FC = () => {
             onTouchStart={startDrawing}
             onTouchEnd={stopDrawing}
             onTouchMove={draw}
-            className="cursor-crosshair bg-white shadow-md"
+            className="cursor-crosshair shadow-[2px_2px_8px_rgba(0,0,0,0.5)] border border-black bg-white"
           />
         </div>
       </div>
 
-      {/* Color Palette (2 Rows) */}
-      <div className="flex items-center gap-2 p-1 border-t border-[#808080] bg-[#c0c0c0]">
-        {/* Current selected color box */}
-        <div className="w-6 h-6 border-2 border-[#808080] relative shadow-[inset_1px_1px_0px_#000]">
+      {/* Bottom Color Palette Bar */}
+      <div className="flex items-center gap-2 p-1 border-t border-white bg-[#c0c0c0] shadow-sm">
+        {/* Selected Color Box with 3D inset */}
+        <div className="w-7 h-7 border-2 border-t-[#808080] border-l-[#808080] border-b-white border-r-white bg-white p-0.5 shadow-[inset_1px_1px_0px_#000] shrink-0">
           <div
-            className="w-full h-full"
-            style={{ backgroundColor: currentColor }}
+            className="w-full h-full border border-black"
+            style={{ backgroundColor: selectedTool === 'eraser' ? '#ffffff' : currentColor }}
           />
         </div>
 
-        {/* Color Palette Grid */}
-        <div className="grid grid-rows-2 grid-flow-col gap-0.5">
+        {/* 2-Row Palette Grid */}
+        <div className="grid grid-rows-2 grid-flow-col gap-0.5 bg-white p-1 border border-t-[#808080] border-l-[#808080] border-b-white border-r-white shadow-[inset_1px_1px_0px_#000] overflow-x-auto">
           {PAINT_COLORS.map((c, i) => (
             <div
               key={i}
@@ -208,12 +476,20 @@ export const PaintApp: React.FC = () => {
                 soundEngine.playClick();
                 setCurrentColor(c);
               }}
-              className="w-3.5 h-3.5 border border-[#808080] cursor-pointer hover:scale-110 transition-transform"
+              title={c}
+              className="w-3.5 h-3.5 border border-gray-400 cursor-pointer hover:scale-125 transition-transform"
               style={{ backgroundColor: c }}
             />
           ))}
+        </div>
+
+        {/* Helpful Info label */}
+        <div className="ml-auto text-[10px] text-gray-700 font-mono hidden sm:block">
+          {isEs ? 'Modo: Pintar & Personalizar' : 'Mode: Paint & Draw'}
         </div>
       </div>
     </div>
   );
 };
+
+export default PaintApp;

@@ -23,8 +23,8 @@ export const EXPERIENCES_DATA: ProjectExperience[] = [
       'Optimización de rendimiento Lighthouse 95+ y experiencia de usuario inmersiva.',
     ],
     tags: ['React', 'TypeScript', 'Tailwind', 'Next.js', 'Figma'],
-    link: 'https://github.com',
-    github: 'https://github.com',
+    link: 'https://github.com/xDennisf',
+    github: 'https://github.com/xDennisf',
   },
   {
     id: 'exp-2',
@@ -38,8 +38,8 @@ export const EXPERIENCES_DATA: ProjectExperience[] = [
       'Gestión de contenidos y posicionamiento web.',
     ],
     tags: ['UI/UX', 'Photoshop', 'Illustrator', 'CSS3', 'WordPress'],
-    link: 'https://github.com',
-    github: 'https://github.com',
+    link: 'https://github.com/xDennisf',
+    github: 'https://github.com/xDennisf',
   },
   {
     id: 'exp-3',
@@ -53,7 +53,7 @@ export const EXPERIENCES_DATA: ProjectExperience[] = [
       'Integración de Web Audio API y animaciones CSS retro.',
     ],
     tags: ['React', 'Node.js', 'Web Audio', 'PostgreSQL'],
-    link: 'https://github.com',
-    github: 'https://github.com',
+    link: 'https://github.com/xDennisf',
+    github: 'https://github.com/xDennisf',
   },
 ];

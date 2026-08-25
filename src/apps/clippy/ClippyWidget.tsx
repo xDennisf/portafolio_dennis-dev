@@ -8,7 +8,7 @@ export const ClippyWidget: React.FC = () => {
   const { openWindow } = useOS();
   const { t } = useLanguage();
 
-  const messages = t.clippy.messages;
+  const messages = t.clippy.osMessages;
 
   const handleNextMessage = () => {
     soundEngine.playDing();
