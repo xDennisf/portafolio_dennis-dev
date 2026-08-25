@@ -358,27 +358,27 @@ export const PaintApp: React.FC = () => {
 
   return (
     <div className="flex flex-col h-full text-xs font-sans select-none bg-[#c0c0c0]">
-      {/* Menu Bar */}
-      <div className="flex items-center gap-1 px-1.5 py-1 border-b border-[#808080] text-[11px] bg-[#c0c0c0]">
+      {/* Top Paint Menu / Actions Bar */}
+      <div className="flex items-center gap-1.5 p-1 bg-[#c0c0c0] dark:bg-[#1e293b] border-b border-[#808080] text-xs">
         <button
           onClick={handleResetPortrait}
-          className="px-2 py-0.5 border border-t-white border-l-white border-b-[#808080] border-r-[#808080] bg-[#c0c0c0] hover:bg-[#dfdfdf] active:border-t-[#808080] active:border-l-[#808080] active:border-b-white active:border-r-white flex items-center gap-1 cursor-pointer font-bold"
+          className="px-2 py-0.5 border border-t-white border-l-white border-b-[#808080] border-r-[#808080] bg-[#c0c0c0] hover:bg-[#dfdfdf] dark:bg-[#334155] dark:hover:bg-[#475569] dark:text-white active:border-t-[#808080] active:border-l-[#808080] active:border-b-white active:border-r-white flex items-center gap-1 cursor-pointer font-bold"
         >
-          <RotateCcw size={12} className="text-[#000080]" />
+          <RotateCcw size={12} className="text-[#000080] dark:text-[#38bdf8]" />
           <span>{isEs ? 'Restaurar Retrato' : 'Reset Portrait'}</span>
         </button>
 
         <button
           onClick={handleClearBlank}
-          className="px-2 py-0.5 border border-t-white border-l-white border-b-[#808080] border-r-[#808080] bg-[#c0c0c0] hover:bg-[#dfdfdf] active:border-t-[#808080] active:border-l-[#808080] active:border-b-white active:border-r-white flex items-center gap-1 cursor-pointer"
+          className="px-2 py-0.5 border border-t-white border-l-white border-b-[#808080] border-r-[#808080] bg-[#c0c0c0] hover:bg-[#dfdfdf] dark:bg-[#334155] dark:hover:bg-[#475569] dark:text-white active:border-t-[#808080] active:border-l-[#808080] active:border-b-white active:border-r-white flex items-center gap-1 cursor-pointer"
         >
-          <Trash2 size={12} className="text-gray-700" />
+          <Trash2 size={12} className="text-gray-700 dark:text-gray-300" />
           <span>{isEs ? 'Lienzo en Blanco' : 'Blank Canvas'}</span>
         </button>
 
         <button
           onClick={handleDownload}
-          className="px-2 py-0.5 border border-t-white border-l-white border-b-[#808080] border-r-[#808080] bg-[#dfdfdf] hover:bg-white active:border-t-[#808080] active:border-l-[#808080] active:border-b-white active:border-r-white flex items-center gap-1 cursor-pointer text-[#000080] font-bold ml-auto"
+          className="px-2 py-0.5 border border-t-white border-l-white border-b-[#808080] border-r-[#808080] bg-[#dfdfdf] hover:bg-white dark:bg-[#334155] dark:hover:bg-[#475569] active:border-t-[#808080] active:border-l-[#808080] active:border-b-white active:border-r-white flex items-center gap-1 cursor-pointer text-[#000080] dark:text-[#38bdf8] font-bold ml-auto"
         >
           <Download size={12} />
           <span>{isEs ? 'Guardar PNG' : 'Save PNG'}</span>
@@ -386,10 +386,10 @@ export const PaintApp: React.FC = () => {
       </div>
 
       {/* Main Workspace: Left Tool Box + Center Canvas */}
-      <div className="flex flex-1 overflow-hidden p-1.5 gap-1.5 items-stretch bg-[#dfdfdf]">
+      <div className="flex flex-1 overflow-hidden p-1.5 gap-1.5 items-stretch bg-[#dfdfdf] dark:bg-[#0f172a]">
         {/* Left Vertical Tool Box */}
-        <div className="w-[66px] bg-[#c0c0c0] p-1 border border-t-white border-l-white border-b-[#808080] border-r-[#808080] flex flex-col gap-1 shrink-0">
-          <div className="text-[9px] font-bold text-center text-gray-700 uppercase border-b border-[#808080] pb-0.5">
+        <div className="w-[66px] bg-[#c0c0c0] dark:bg-[#1e293b] p-1 border border-t-white border-l-white border-b-[#808080] border-r-[#808080] flex flex-col gap-1 shrink-0">
+          <div className="text-[9px] font-bold text-center text-gray-700 dark:text-gray-300 uppercase border-b border-[#808080] pb-0.5">
             Tools
           </div>
 
@@ -417,8 +417,8 @@ export const PaintApp: React.FC = () => {
                 }}
                 className={`flex items-center justify-center cursor-pointer ${
                   selectedTool === t.id
-                    ? 'border-2 border-t-[#808080] border-l-[#808080] border-b-white border-r-white bg-[#ffffff] shadow-[inset_1px_1px_0px_#000]'
-                    : 'border border-t-white border-l-white border-b-[#808080] border-r-[#808080] bg-[#c0c0c0] hover:bg-[#dfdfdf] active:border-t-[#808080] active:border-l-[#808080] active:border-b-white active:border-r-white'
+                    ? 'border-2 border-t-[#808080] border-l-[#808080] border-b-white border-r-white bg-[#ffffff] dark:bg-[#0f172a] shadow-[inset_1px_1px_0px_#000]'
+                    : 'border border-t-white border-l-white border-b-[#808080] border-r-[#808080] bg-[#c0c0c0] hover:bg-[#dfdfdf] dark:bg-[#334155] dark:hover:bg-[#475569] active:border-t-[#808080] active:border-l-[#808080] active:border-b-white active:border-r-white'
                 }`}
               >
                 {t.icon}
@@ -428,7 +428,7 @@ export const PaintApp: React.FC = () => {
 
           {/* Stroke Size Selector */}
           <div className="mt-auto border-t border-[#808080] pt-1 flex flex-col items-center gap-1">
-            <span className="text-[8px] font-bold text-gray-600">SIZE</span>
+            <span className="text-[8px] font-bold text-gray-600 dark:text-gray-300">SIZE</span>
             <div className="flex flex-col gap-0.5 w-full">
               {[2, 4, 8].map((size) => (
                 <button
@@ -449,12 +449,12 @@ export const PaintApp: React.FC = () => {
                   }}
                   className={`w-full flex items-center justify-center border cursor-pointer ${
                     brushSize === size
-                      ? 'bg-white border-black shadow-[inset_1px_1px_0px_#000]'
-                      : 'bg-[#c0c0c0] border-transparent hover:bg-[#dfdfdf]'
+                      ? 'bg-white dark:bg-[#0f172a] border-black dark:border-gray-500 shadow-[inset_1px_1px_0px_#000]'
+                      : 'bg-[#c0c0c0] dark:bg-[#334155] border-transparent hover:bg-[#dfdfdf] dark:hover:bg-[#475569]'
                   }`}
                 >
                   <div
-                    className="bg-black rounded-full"
+                    className="bg-black dark:bg-white rounded-full"
                     style={{ width: `${size * 1.6}px`, height: `${size * 1.6}px` }}
                   />
                 </button>
@@ -465,7 +465,7 @@ export const PaintApp: React.FC = () => {
 
         {/* Center Canvas in Sunken Container */}
         <div
-          className="flex-1 bg-[#808080] border-2 border-[#808080] shadow-[inset_2px_2px_0px_#000] p-1 sm:p-2 flex items-center justify-center overflow-hidden select-none relative"
+          className="flex-1 bg-[#808080] dark:bg-[#0b0f19] border-2 border-[#808080] shadow-[inset_2px_2px_0px_#000] p-1 sm:p-2 flex items-center justify-center overflow-hidden select-none relative"
           style={{ touchAction: 'none', overscrollBehavior: 'none' }}
         >
           <canvas
@@ -491,9 +491,9 @@ export const PaintApp: React.FC = () => {
       </div>
 
       {/* Bottom Color Palette Bar */}
-      <div className="flex items-center gap-2 p-1 border-t border-white bg-[#c0c0c0] shadow-sm">
+      <div className="flex items-center gap-2 p-1 border-t border-white dark:border-slate-600 bg-[#c0c0c0] dark:bg-[#1e293b] shadow-sm">
         {/* Selected Color Box with 3D inset */}
-        <div className="w-7 h-7 border-2 border-t-[#808080] border-l-[#808080] border-b-white border-r-white bg-white p-0.5 shadow-[inset_1px_1px_0px_#000] shrink-0">
+        <div className="w-7 h-7 border-2 border-t-[#808080] border-l-[#808080] border-b-white border-r-white bg-white dark:bg-[#0f172a] p-0.5 shadow-[inset_1px_1px_0px_#000] shrink-0">
           <div
             className="w-full h-full border border-black"
             style={{ backgroundColor: selectedTool === 'eraser' ? '#ffffff' : currentColor }}
@@ -501,7 +501,7 @@ export const PaintApp: React.FC = () => {
         </div>
 
         {/* 2-Row Palette Grid */}
-        <div className="grid grid-rows-2 grid-flow-col gap-0.5 bg-white p-1 border border-t-[#808080] border-l-[#808080] border-b-white border-r-white shadow-[inset_1px_1px_0px_#000] overflow-x-auto">
+        <div className="grid grid-rows-2 grid-flow-col gap-0.5 bg-white dark:bg-[#0f172a] p-1 border border-t-[#808080] border-l-[#808080] border-b-white border-r-white shadow-[inset_1px_1px_0px_#000] overflow-x-auto">
           {PAINT_COLORS.map((c, i) => (
             <div
               key={i}
@@ -517,7 +517,7 @@ export const PaintApp: React.FC = () => {
         </div>
 
         {/* Helpful Info label */}
-        <div className="ml-auto text-[10px] text-gray-700 font-mono hidden sm:block">
+        <div className="ml-auto text-[10px] text-gray-700 dark:text-gray-300 font-mono hidden sm:block">
           {isEs ? 'Modo: Pintar & Personalizar' : 'Mode: Paint & Draw'}
         </div>
       </div>

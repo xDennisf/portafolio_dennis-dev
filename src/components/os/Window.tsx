@@ -60,7 +60,7 @@ export const Window: React.FC<WindowProps> = ({ window, children }) => {
             />
           </div>
         </div>
-        <div className="window-body flex-1 overflow-auto m-1 p-2 bg-[#c0c0c0]">
+        <div className="window-body flex-1 overflow-auto m-1 p-2 bg-[#c0c0c0] dark:bg-[#1e293b]">
           {children}
         </div>
       </div>
@@ -107,7 +107,7 @@ export const Window: React.FC<WindowProps> = ({ window, children }) => {
             />
           </div>
         </div>
-        <div className="window-body flex-1 overflow-auto m-1 p-2 bg-[#c0c0c0]">
+        <div className="window-body flex-1 overflow-auto m-1 p-2 bg-[#c0c0c0] dark:bg-[#1e293b]">
           {children}
         </div>
       </div>
@@ -170,7 +170,7 @@ export const Window: React.FC<WindowProps> = ({ window, children }) => {
             />
           </div>
         </div>
-        <div className="window-body flex-1 overflow-auto m-1 p-2 bg-[#c0c0c0] select-text">
+        <div className="window-body flex-1 overflow-auto m-1 p-2 bg-[#c0c0c0] dark:bg-[#1e293b] select-text">
           {children}
         </div>
       </div>

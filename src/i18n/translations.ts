@@ -101,6 +101,9 @@ export interface Translations {
     maximize: string;
     restore: string;
     address: string;
+    themeDark: string;
+    themeClassic: string;
+    toggleTheme: string;
   };
 
   // Landing structure object for apps
@@ -389,6 +392,9 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       maximize: 'Maximizar',
       restore: 'Restaurar',
       address: 'Dirección:',
+      themeDark: 'Modo Oscuro',
+      themeClassic: 'Modo Clásico',
+      toggleTheme: 'Cambiar Tema Visual',
     },
     landing: {
       experience: {
@@ -727,6 +733,9 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       maximize: 'Maximize',
       restore: 'Restore',
       address: 'Address:',
+      themeDark: 'Dark Mode',
+      themeClassic: 'Classic Mode',
+      toggleTheme: 'Toggle Visual Theme',
     },
     landing: {
       experience: {

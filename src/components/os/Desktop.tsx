@@ -49,7 +49,7 @@ export const Desktop: React.FC = () => {
   return (
     <div
       onClick={handleDesktopClick}
-      className="fixed inset-0 w-screen h-screen overflow-hidden select-none bg-[#008080] pb-8"
+      className="fixed inset-0 w-screen h-screen overflow-hidden select-none bg-[#008080] dark:bg-[#0b0f19] pb-8"
       style={{
         backgroundImage: 'radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03) 0%, transparent 80%)',
         touchAction: 'none',

@@ -146,3 +146,102 @@ input[readonly]+label {
 .window-body {
   margin: 4px;
 }
+
+/* ==========================================================================
+   MIDNIGHT OBSIDIAN 98 DARK MODE STYLES (.theme-dark)
+   ========================================================================== */
+
+.theme-dark body,
+html.theme-dark body {
+  background-color: #0b0f19;
+  color: #f1f5f9;
+}
+
+.theme-dark .window {
+  background: #1e293b;
+  color: #f1f5f9;
+  box-shadow: inset -1px -1px #020617, inset 1px 1px #475569, inset -2px -2px #0f172a, inset 2px 2px #334155;
+}
+
+.theme-dark .title-bar {
+  background: linear-gradient(90deg, #1e1b4b, #2563eb);
+}
+
+.theme-dark .title-bar.inactive {
+  background: linear-gradient(90deg, #334155, #475569);
+}
+
+.theme-dark .title-bar-text {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.theme-dark .title-bar-controls button {
+  background: #334155;
+  box-shadow: inset -1px -1px #020617, inset 1px 1px #64748b, inset -2px -2px #0f172a, inset 2px 2px #475569;
+}
+
+.theme-dark .title-bar-controls button:active {
+  box-shadow: inset -1px -1px #64748b, inset 1px 1px #020617, inset -2px -2px #475569, inset 2px 2px #0f172a;
+}
+
+.theme-dark .title-bar-controls button[aria-label=Minimize] {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='6' height='2' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23ffffff' d='M0 0h6v2H0z'/%3E%3C/svg%3E");
+  background-position: bottom 3px left 4px;
+  background-repeat: no-repeat;
+}
+
+.theme-dark .title-bar-controls button[aria-label=Maximize] {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='9' height='9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M9 0H0v9h9V0zM8 2H1v6h7V2z' fill='%23ffffff'/%3E%3C/svg%3E");
+  background-position: top 2px left 3px;
+  background-repeat: no-repeat;
+}
+
+.theme-dark .title-bar-controls button[aria-label=Restore] {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='8' height='9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23ffffff' d='M2 0h6v2H2zM7 2h1v4H7zM2 2h1v1H2zM6 5h1v1H6zM0 3h6v2H0zM5 5h1v4H5zM0 5h1v4H0zM1 8h4v1H1z'/%3E%3C/svg%3E");
+  background-position: top 2px left 3px;
+  background-repeat: no-repeat;
+}
+
+.theme-dark .title-bar-controls button[aria-label=Close] {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='8' height='7' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v1h1v1h1v1h1v1H6V6H5V5H3v1H2v1H0V6h1V5h1V4h1V3H2V2H1V1H0V0z' fill='%23ffffff'/%3E%3C/svg%3E");
+  background-position: top 3px left 4px;
+  background-repeat: no-repeat;
+}
+
+.theme-dark button:not(.title-bar-controls button),
+.theme-dark input[type=reset],
+.theme-dark input[type=submit] {
+  background: #334155;
+  color: #f8fafc;
+  box-shadow: inset -1px -1px #020617, inset 1px 1px #64748b, inset -2px -2px #0f172a, inset 2px 2px #475569;
+}
+
+.theme-dark button:not(:disabled):active,
+.theme-dark input[type=reset]:not(:disabled):active,
+.theme-dark input[type=submit]:not(:disabled):active {
+  box-shadow: inset -1px -1px #64748b, inset 1px 1px #020617, inset -2px -2px #475569, inset 2px 2px #0f172a;
+}
+
+/* Dark mode scrollbars */
+.theme-dark ::-webkit-scrollbar-track {
+  background: #0f172a;
+  border: 1px solid #334155;
+}
+
+.theme-dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-top: 1px solid #64748b;
+  border-left: 1px solid #64748b;
+  border-bottom: 1px solid #020617;
+  border-right: 1px solid #020617;
+}
+
+.theme-dark ::-webkit-scrollbar-button {
+  background: #334155;
+  border-top: 1px solid #64748b;
+  border-left: 1px solid #64748b;
+  border-bottom: 1px solid #020617;
+  border-right: 1px solid #020617;
+}
+

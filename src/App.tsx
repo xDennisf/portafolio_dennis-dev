@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { OSProvider, useOS } from './context/OSContext';
 import { LanguageProvider } from './context/LanguageContext';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { Desktop } from './components/os/Desktop';
 import { Taskbar } from './components/os/Taskbar';
 import { StartMenu } from './components/os/StartMenu';
@@ -9,6 +10,7 @@ import { soundEngine } from './hooks/useSoundEffects';
 
 const AppContent: React.FC = () => {
   const { viewMode } = useOS();
+  const { isDark } = useTheme();
 
   useEffect(() => {
     const handleFirstClick = () => {
@@ -40,7 +42,9 @@ const AppContent: React.FC = () => {
   // Full Screen OS Mode (Windows 98 Desktop)
   return (
     <div
-      className="fixed inset-0 w-screen h-screen overflow-hidden font-sans bg-[#008080] select-none"
+      className={`fixed inset-0 w-screen h-screen overflow-hidden font-sans select-none transition-colors duration-200 ${
+        isDark ? 'bg-[#0b0f19] text-[#f1f5f9]' : 'bg-[#008080] text-black'
+      }`}
       style={{ touchAction: 'none', overscrollBehavior: 'none' }}
     >
       <Desktop />
@@ -52,11 +56,13 @@ const AppContent: React.FC = () => {
 
 export function App() {
   return (
-    <LanguageProvider>
-      <OSProvider>
-        <AppContent />
-      </OSProvider>
-    </LanguageProvider>
+    <ThemeProvider>
+      <LanguageProvider>
+        <OSProvider>
+          <AppContent />
+        </OSProvider>
+      </LanguageProvider>
+    </ThemeProvider>
   );
 }
 
