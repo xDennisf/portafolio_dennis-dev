@@ -34,16 +34,6 @@ export const LandingPage: React.FC = () => {
 
   const activeProject = projects[currentProjectIndex] || projects[0];
 
-  const handleNextProject = () => {
-    soundEngine.playClick();
-    setCurrentProjectIndex((prev) => (prev + 1) % projects.length);
-  };
-
-  const handlePrevProject = () => {
-    soundEngine.playClick();
-    setCurrentProjectIndex((prev) => (prev - 1 + projects.length) % projects.length);
-  };
-
   const handleContactAction = (subject = 'Contacto - Dennis Fuentes FullStack') => {
     soundEngine.playDing();
     const encodedSubject = encodeURIComponent(subject);
