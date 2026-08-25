@@ -193,7 +193,7 @@ export const PaintApp: React.FC = () => {
     );
   };
 
-  // Initialize Canvas
+  // Initialize Canvas & Attach Native Non-Passive Touch Prevention
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -201,10 +201,28 @@ export const PaintApp: React.FC = () => {
     if (!ctx) return;
 
     drawDeveloperPortrait(ctx, canvas.width, canvas.height);
+
+    // Native touch listeners with { passive: false } to strictly block mobile browser panning/pulling
+    const handleTouch = (e: TouchEvent) => {
+      e.preventDefault();
+    };
+
+    canvas.addEventListener('touchstart', handleTouch, { passive: false });
+    canvas.addEventListener('touchmove', handleTouch, { passive: false });
+    canvas.addEventListener('touchend', handleTouch, { passive: false });
+
+    return () => {
+      canvas.removeEventListener('touchstart', handleTouch);
+      canvas.removeEventListener('touchmove', handleTouch);
+      canvas.removeEventListener('touchend', handleTouch);
+    };
   }, [isEs]);
 
   // Drawing Handlers
   const startDrawing = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
+    if ('touches' in e && e.cancelable) {
+      e.preventDefault();
+    }
     setIsDrawing(true);
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -250,7 +268,10 @@ export const PaintApp: React.FC = () => {
     draw(e);
   };
 
-  const stopDrawing = () => {
+  const stopDrawing = (e?: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
+    if (e && 'touches' in e && e.cancelable) {
+      e.preventDefault();
+    }
     setIsDrawing(false);
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -259,6 +280,9 @@ export const PaintApp: React.FC = () => {
   };
 
   const draw = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
+    if ('touches' in e && e.cancelable) {
+      e.preventDefault();
+    }
     if (!isDrawing && e.type !== 'mousedown' && e.type !== 'touchstart') return;
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -440,7 +464,10 @@ export const PaintApp: React.FC = () => {
         </div>
 
         {/* Center Canvas in Sunken Container */}
-        <div className="flex-1 bg-[#808080] border-2 border-[#808080] shadow-[inset_2px_2px_0px_#000] p-2 flex items-center justify-center overflow-auto">
+        <div
+          className="flex-1 bg-[#808080] border-2 border-[#808080] shadow-[inset_2px_2px_0px_#000] p-1 sm:p-2 flex items-center justify-center overflow-hidden select-none relative"
+          style={{ touchAction: 'none', overscrollBehavior: 'none' }}
+        >
           <canvas
             ref={canvasRef}
             width={380}
@@ -452,7 +479,13 @@ export const PaintApp: React.FC = () => {
             onTouchStart={startDrawing}
             onTouchEnd={stopDrawing}
             onTouchMove={draw}
-            className="cursor-crosshair shadow-[2px_2px_8px_rgba(0,0,0,0.5)] border border-black bg-white"
+            style={{
+              touchAction: 'none',
+              maxWidth: '100%',
+              maxHeight: '100%',
+              objectFit: 'contain',
+            }}
+            className="cursor-crosshair shadow-[2px_2px_8px_rgba(0,0,0,0.5)] border border-black bg-white select-none"
           />
         </div>
       </div>

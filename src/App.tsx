@@ -19,13 +19,30 @@ const AppContent: React.FC = () => {
     return () => window.removeEventListener('click', handleFirstClick);
   }, []);
 
+  useEffect(() => {
+    if (viewMode === 'os') {
+      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overscrollBehavior = 'none';
+      document.documentElement.style.overscrollBehavior = 'none';
+    } else {
+      document.body.style.overflow = 'auto';
+      document.documentElement.style.overflow = 'auto';
+      document.body.style.overscrollBehavior = 'auto';
+      document.documentElement.style.overscrollBehavior = 'auto';
+    }
+  }, [viewMode]);
+
   if (viewMode === 'landing') {
     return <LandingPage />;
   }
 
   // Full Screen OS Mode (Windows 98 Desktop)
   return (
-    <div className="relative w-screen h-screen overflow-hidden font-sans bg-[#008080]">
+    <div
+      className="fixed inset-0 w-screen h-screen overflow-hidden font-sans bg-[#008080] select-none"
+      style={{ touchAction: 'none', overscrollBehavior: 'none' }}
+    >
       <Desktop />
       <StartMenu />
       <Taskbar />
